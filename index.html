@@ -1,38 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alon Melzer – Hands-on AI Builds</title>
-  <meta name="description" content="Alon Melzer – RevOps leader building GTM systems with AI.">
-  <style>
-    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2933; background: #f7f9fb; }
-    main { max-width: 680px; margin: 0 auto; padding: 80px 24px; }
-    h1 { font-size: 2.2rem; margin: 0 0 4px; }
-    .tag { color: #2e5c8a; font-size: 1.15rem; font-weight: 600; margin: 0 0 28px; }
-    p { line-height: 1.6; font-size: 1.05rem; }
-    .card { background: #fff; border: 1px solid #dde5ee; border-radius: 10px; padding: 20px 24px; margin: 28px 0; }
-    .card h2 { font-size: 1.1rem; margin: 0 0 6px; }
-    .soon { display: inline-block; font-size: .8rem; color: #5a6b7b; background: #eef3f8; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
-    a { color: #2e5c8a; }
-    footer { margin-top: 40px; color: #5a6b7b; font-size: .95rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alon Melzer | Hands-on AI Builds</title>
+<meta name="description" content="Alon Melzer, RevOps leader who builds with AI: n8n, Claude API, AI agents.">
+<style>
+  :root{
+    --ink:#14161a; --muted:#5b6170; --line:#e4e6eb; --bg:#ffffff; --soft:#f6f7f9;
+    --accent:#3d5afe; --accent-soft:#eef1ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Hero */
+  header.hero{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .hero h1{font-size:44px;line-height:1.15;margin:10px 0 6px;letter-spacing:-.02em}
+  .hero h2{font-size:26px;font-weight:600;color:var(--accent);margin-bottom:18px;letter-spacing:-.01em}
+  .hero p{font-size:19px;color:#333a46;max-width:680px}
+  .btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.secondary{border:1px solid var(--line);color:var(--ink)}
+  .btn:hover{text-decoration:none;opacity:.9}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  h3.title{font-size:32px;line-height:1.2;letter-spacing:-.015em}
+  .tagline{font-size:19px;color:var(--muted);margin:8px 0 24px;font-style:italic}
+  h4{font-size:20px;margin:40px 0 12px}
+
+  /* Built with */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--accent-soft);color:#2a3fc7;font-weight:600;font-size:14px;padding:7px 13px;border-radius:999px}
+
+  /* Images */
+  figure{margin:28px 0 0}
+  .arch{display:block;border:1px solid var(--line);border-radius:12px;overflow-x:auto;background:var(--soft)}
+  .arch img{display:block;width:100%;min-width:760px;height:auto}
+  figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+  .digest img{display:block;max-width:560px;width:100%;border:1px solid var(--line);border-radius:12px;
+              box-shadow:0 6px 24px rgba(20,22,26,.06)}
+
+  /* Flow */
+  ol.flow{list-style:none;counter-reset:s;display:grid;gap:10px}
+  ol.flow li{counter-increment:s;position:relative;padding:12px 16px 12px 56px;background:var(--soft);border-radius:10px}
+  ol.flow li::before{content:counter(s);position:absolute;left:16px;top:12px;width:26px;height:26px;border-radius:50%;
+                     background:var(--ink);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+  /* Story cards */
+  .card{border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-top:14px}
+  .card h5{font-size:17px;margin-bottom:6px}
+  .card p{color:#333a46}
+  .card p + p{margin-top:8px}
+  .lesson{color:var(--muted);font-style:italic}
+  .pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:6px;margin:0 2px}
+  .pill.a{background:#e3f6e8;color:#1c7a3a} .pill.c{background:#fde8e8;color:#b42318}
+
+  /* Principles */
+  ul.principles{list-style:none;display:grid;gap:12px;margin-top:8px}
+  ul.principles li{padding-left:22px;position:relative}
+  ul.principles li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+
+  footer{padding:40px 0 64px;color:var(--muted);font-size:15px}
+  footer a{margin-right:18px;font-weight:600}
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    header.hero{padding:56px 0 40px}
+    .hero h1{font-size:34px} .hero h2{font-size:21px} .hero p{font-size:17px}
+    h3.title{font-size:26px}
+  }
+</style>
 </head>
 <body>
-  <main>
-    <h1>Alon Melzer</h1>
-    <p class="tag">Hands-on AI Builds</p>
-    <p>RevOps leader (scaled Pentera from ~$10M to $100M+ ARR) who builds GTM systems with AI: n8n workflows, Claude, and AI agents, with the business logic checked in code.</p>
 
-    <div class="card">
-      <span class="soon">Case study coming soon</span>
-      <h2>AI Inbound Lead Scoring &amp; Routing</h2>
-      <p style="margin:0">Running my job search as a GTM motion: an n8n + Claude agent researches each role, scores it against my CV and routes it (apply / research / skip).</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Hands-on AI Builds</div>
+    <h1>Alon Melzer</h1>
+    <h2>RevOps leader who builds with AI</h2>
+    <p>I scaled Revenue Operations at Pentera from $10M to $100M+ ARR. Now I build working AI systems for GTM: agents, AI scoring and automation. Code checks what the AI decides.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://www.linkedin.com/in/alon-melzer/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn secondary" href="https://github.com/alonmelzer/ai-inbound-lead-scoring" target="_blank" rel="noopener">See the code on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="label">Featured build</div>
+    <h3 class="title">AI Inbound Lead Scoring &amp; Routing</h3>
+    <p class="tagline">I run my own job search like a GTM motion: job alerts are inbound leads, I'm the product, and every lead is scored on how well I fit.</p>
+
+    <div class="chips">
+      <span class="chip">n8n workflow automation</span>
+      <span class="chip">Claude API (Haiku + Sonnet)</span>
+      <span class="chip">AI agents</span>
+      <span class="chip">Structured JSON output</span>
+      <span class="chip">JavaScript code checks</span>
+      <span class="chip">Gmail &amp; Google Sheets APIs</span>
     </div>
 
-    <footer>
-      <a href="https://www.linkedin.com/in/alon-melzer/">LinkedIn</a>
-    </footer>
-  </main>
+    <figure>
+      <a class="arch" href="architecture.png" target="_blank" rel="noopener">
+        <img src="architecture.png" alt="Architecture of the live n8n workflow: Intake, Extract and De-Dupe, Qualify, Research Agent, Verify Score and Save">
+      </a>
+      <figcaption>The live n8n workflow. Click to open full size.</figcaption>
+    </figure>
+
+    <h4>The flow</h4>
+    <ol class="flow">
+      <li><strong>Intake:</strong> a LinkedIn job-alert email starts the workflow</li>
+      <li><strong>Extract &amp; dedupe:</strong> Claude Haiku turns each email into structured jobs, and repeats are dropped before any AI spend</li>
+      <li><strong>Qualify:</strong> Haiku pre-scores each job and filters out poor fits</li>
+      <li><strong>Research:</strong> an autonomous AI agent decides where to look, reads the right pages and brings back the full job description</li>
+      <li><strong>Score:</strong> Claude Sonnet scores each role 0–100 against my CV on five weighted criteria: role fit, seniority, requirements, domain and location</li>
+      <li><strong>Route:</strong> code sets the tier and next step (Apply now / Research / Skip)</li>
+      <li><strong>Deliver:</strong> results go to the pipeline, and a daily digest goes to my inbox</li>
+    </ol>
+
+    <h4>What I get every morning</h4>
+    <figure class="digest">
+      <img src="digest.png" alt="Daily digest email: one role to research first with score, angle and gaps; one role skipped with the reason">
+      <figcaption>A real digest: each role comes with a score, a pitch angle, gaps and a recommended next step. I make the final call.</figcaption>
+    </figure>
+
+    <h4>Judgment, not keyword matching</h4>
+    <div class="card">
+      <p>Taboola's "Revenue Operations Director" alert <span class="pill a">pre-scored A</span> on the title, a perfect match on paper. The agent then found and read the full job description. Claude saw that the real job is revenue close, billing and rev rec, a finance role and not RevOps. It scored the job 38, moved it to <span class="pill c">C → Skip</span> and wrote down why.</p>
+      <p>A title-only filter would have sent me to apply.</p>
+    </div>
+
+    <h4>What broke and how I fixed it</h4>
+    <div class="card">
+      <h5>1. The agent claimed sources it hadn't read</h5>
+      <p>Sometimes the agent returned a job description and a link, but it had never actually opened that page. Language models try to finish the task, so when they can't find something they may make up an answer that sounds right.</p>
+      <p><strong>How I caught it:</strong> the pipeline data showed jobs marked "found" with zero tool calls. The agent never searched or opened a page, so it couldn't have read the description.</p>
+      <p><strong>Fix:</strong> a code check. A description counts as "found" only if its link is a page the agent really opened and the text is real. Otherwise it's marked "not found" and scored more cautiously.</p>
+      <p class="lesson">Lesson: don't trust the AI's claim, verify it.</p>
+    </div>
+    <div class="card">
+      <h5>2. It worked on one job and failed at scale</h5>
+      <p>In batch runs the agent failed on every job.</p>
+      <p><strong>How I caught it:</strong> the run logs showed every job hitting the step limit I'd set. The agent kept searching in circles and never returned an answer. It was losing track of its own work across many jobs at once.</p>
+      <p><strong>Fix:</strong> I rebuilt the step as a loop, so the agent researches one job at a time with a clean run each time.</p>
+      <p class="lesson">Lesson: test at real volume, not just the happy path.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">How I build</div>
+    <ul class="principles">
+      <li><strong>AI for judgment, code for rules.</strong> The model decides fit; tiers and routing are set in code.</li>
+      <li><strong>Agents only where the path isn't predictable.</strong> Everything else is a plain workflow.</li>
+      <li><strong>Cheap model on every record, strong model only on qualified ones.</strong></li>
+      <li><strong>Trust, but verify.</strong> Code only accepts a source the agent actually opened.</li>
+      <li><strong>A human approves before anything reaches a person.</strong></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="https://www.linkedin.com/in/alon-melzer/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/alonmelzer/ai-inbound-lead-scoring" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
 </body>
 </html>

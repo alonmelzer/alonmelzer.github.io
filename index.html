@@ -76,6 +76,70 @@
     .hero h1{font-size:34px} .hero h2{font-size:21px} .hero p{font-size:17px}
     h3.title{font-size:26px}
   }
+
+  /* Shared additions for the two-build site */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  .stats div{background:var(--soft);border-radius:12px;padding:16px}
+  .stats b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+  .stats span{font-size:14px;color:var(--muted)}
+  .note{font-size:15px;color:var(--muted);margin-top:10px}
+  .framing{margin-top:20px;color:#333a46}
+  .lead{color:#333a46;margin-bottom:14px}
+  .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:15px;min-width:620px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;white-space:nowrap}
+  .codelink{margin-top:36px}
+  /* How I build (one per build), original list style */
+  .howi{margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+  td .sub{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  .digest.wide img{max-width:100%}
+  @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr)} }
+
+  /* Upsell Radar flow chart */
+  .ur-flow{margin-top:28px}
+  .ur-stages{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+  .st{position:relative;border-radius:14px;padding:16px 14px 14px;display:flex;flex-direction:column;border:1px solid rgba(20,22,26,.06)}
+  .st:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:12px;height:12px;border-top:2.5px solid #9aa0ab;border-right:2.5px solid #9aa0ab;transform:translateY(-50%) rotate(45deg)}
+  .st-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .st-top svg{width:30px;height:30px;padding:6px;border-radius:8px;background:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .st-top span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .st b{font-size:17px;line-height:1.25;margin-bottom:4px}
+  .st p{font-size:14px;line-height:1.45;color:#3d4350;flex:1}
+  .st .badge{margin-top:12px;background:#fff;border-radius:8px;padding:6px 8px;font-size:13px;color:var(--ink);text-align:center}
+  .st .badge strong{font-size:16px}
+  .st .badge{white-space:nowrap}
+  .s1{background:#fff6cc;color:#8a6a00} .s2{background:#fde3c8;color:#a14d0b} .s3{background:#d9f7e3;color:#17703a}
+  .s4{background:#dbe9ff;color:#1f4fb3} .s5{background:#e8e1ff;color:#5b3fc4}
+  .st b,.st .badge{color:var(--ink)}
+  .ur-strip{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--ink);color:#e9ebef;font-size:15px}
+  .ur-strip strong{color:#fff}
+  .ur-flow figcaption{margin-top:10px}
+  ol.uth li:nth-child(1)::before{background:#fff6cc;color:#8a6a00;border:1px solid rgba(20,22,26,.08)}
+  ol.uth li:nth-child(2)::before{background:#fde3c8;color:#a14d0b;border:1px solid rgba(20,22,26,.08)}
+  ol.uth li:nth-child(3)::before{background:#d9f7e3;color:#17703a;border:1px solid rgba(20,22,26,.08)}
+  ol.uth li:nth-child(4)::before{background:#dbe9ff;color:#1f4fb3;border:1px solid rgba(20,22,26,.08)}
+  ol.uth li:nth-child(5)::before{background:#e8e1ff;color:#5b3fc4;border:1px solid rgba(20,22,26,.08)}
+  @media (max-width:820px){
+    .ur-stages{grid-template-columns:1fr;gap:16px}
+    .st:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-13px;transform:translateX(-50%) rotate(135deg)}
+    .ur-strip{justify-content:flex-start;flex-direction:column;gap:4px}
+  }
+
+  .pick{padding-top:40px}
+  .pick .label{margin-bottom:0}
+  .switch{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .switch .wrap{display:flex;gap:6px;padding-top:12px;padding-bottom:12px}
+  .tab{flex:1;display:block;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;cursor:pointer;font:inherit;color:var(--ink)}
+  .tab b{display:block;font-size:16px}
+  .tab span{font-size:13px;color:var(--muted)}
+  .tab:hover{border-color:#c9cdd6}
+  .tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tab[aria-selected=true] span{color:#c9ccd3}
+  .js .build[hidden]{display:none}
+  section.build{padding-top:44px}
 </style>
 </head>
 <body>
@@ -88,15 +152,22 @@
     <p>I scaled Revenue Operations at Pentera from $10M to $100M+ ARR. Now I build working AI systems for GTM: agents, AI scoring and automation. Code checks what the AI decides.</p>
     <div class="btns">
       <a class="btn primary" href="https://www.linkedin.com/in/alon-melzer/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn secondary" href="https://github.com/alonmelzer/ai-inbound-lead-scoring" target="_blank" rel="noopener">See the code on GitHub</a>
+      <a class="btn secondary" href="https://github.com/alonmelzer" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </header>
 
-<section>
+<div class="pick"><div class="wrap"><div class="label">Pick a build</div></div></div>
+<nav class="switch" role="tablist" aria-label="Choose a build">
   <div class="wrap">
-    <div class="label">Featured build</div>
-    <h3 class="title">AI Inbound Lead Scoring &amp; Routing</h3>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="ai-inbound" data-target="ai-inbound"><b>AI Inbound Lead Scoring</b><span>n8n · Claude API · AI agent · JavaScript code</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="upsell-radar" data-target="upsell-radar"><b>Upsell Radar</b><span>Claude Code · Python · HubSpot API</span></button>
+  </div>
+</nav>
+
+<section id="ai-inbound" class="build ">
+  <div class="wrap">
+        <h3 class="title">AI Inbound Lead Scoring &amp; Routing</h3>
     <p class="tagline">I run my own job search like a GTM motion: job alerts are inbound leads, I'm the product, and every lead is scored on how well I fit.</p>
 
     <div class="chips">
@@ -153,28 +224,173 @@
       <p><strong>Fix:</strong> I rebuilt the step as a loop, so the agent researches one job at a time with a clean run each time.</p>
       <p class="lesson">Lesson: test at real volume, not just the happy path.</p>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="label">How I build</div>
-    <ul class="principles">
+    <div class="howi">
+      <div class="label">How I built AI Inbound Lead Scoring</div>
+      <ul class="principles">
       <li><strong>AI for judgment, code for rules.</strong> The model decides fit; tiers and routing are set in code.</li>
       <li><strong>Agents only where the path isn't predictable.</strong> Everything else is a plain workflow.</li>
       <li><strong>Cheap model on every record, strong model only on qualified ones.</strong></li>
       <li><strong>Trust, but verify.</strong> Code only accepts a source the agent actually opened.</li>
       <li><strong>A human approves before anything reaches a person.</strong></li>
-    </ul>
+      </ul>
+    </div>
+
+    <p class="codelink"><a class="btn secondary" href="https://github.com/alonmelzer/ai-inbound-lead-scoring" target="_blank" rel="noopener">See the code on GitHub →</a></p>
+  </div>
+</section>
+
+<section id="upsell-radar" class="build ">
+  <div class="wrap">
+    <h3 class="title">Upsell Radar</h3>
+    <p class="tagline">Proactive upsell: every month, each CSM gets their top 5 opportunities in their inbox, already open as deals in HubSpot, with the evidence for each one.</p>
+
+    <div class="chips">
+      <span class="chip">Claude Code (AI coding agent)</span>
+      <span class="chip">Python</span>
+      <span class="chip">HubSpot CRM API</span>
+      <span class="chip">Signal rules: usage, billing, meeting notes</span>
+    </div>
+
+    <div class="stats">
+      <div><b>180</b><span>accounts read</span></div>
+      <div><b>82</b><span>opportunities found</span></div>
+      <div><b>61</b><span>deals created in HubSpot</span></div>
+      <div><b>13</b><span>CSM emails (up to 5 deals each)</span></div>
+    </div>
+    <p class="note">One run on the sample data: <strong>all 61 deals created automatically in live HubSpot.</strong> 35 accounts at risk of leaving got no upsell.</p>
+
+    <figure class="ur-flow" aria-label="Upsell Radar flow: intake, find, check, rank, deliver">
+      <div class="ur-stages">
+        <div class="st s1">
+          <div class="st-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>1 · Intake</span></div>
+          <b>Monthly data in</b>
+          <p>Usage, billing, products owned and CSM meeting notes</p>
+          <div class="badge"><strong>180</strong> accounts</div>
+        </div>
+        <div class="st s2">
+          <div class="st-top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>2 · Find</span></div>
+          <b>Spot the signal</b>
+          <p>Checks every account against <strong>6 upsell product offers</strong>, using usage and billing data <em>and</em> CSM meeting notes</p>
+          <div class="badge"><strong>82</strong> opportunities</div>
+        </div>
+        <div class="st s3">
+          <div class="st-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>3 · Check</span></div>
+          <b>Kill false deals</b>
+          <p>Customer at risk of leaving, already has the product, or said no? No deal.</p>
+          <div class="badge"><strong>35</strong> at risk, no upsell</div>
+        </div>
+        <div class="st s4">
+          <div class="st-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h4"/><path d="M18 4v16M15 17l3 3 3-3"/></svg><span>4 · Rank</span></div>
+          <b>Top 5 per CSM</b>
+          <p>Value × timing. The rest wait in a queue for next month</p>
+          <div class="badge"><strong>Top 5</strong>, not 50</div>
+        </div>
+        <div class="st s5">
+          <div class="st-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>5 · Deliver</span></div>
+          <b>Straight to the inbox</b>
+          <p>Each CSM gets their top 5 by email, deals already open in HubSpot, ready to pursue</p>
+          <div class="badge"><strong>61</strong> deals created</div>
+        </div>
+      </div>
+      <div class="ur-strip">
+        <span><strong>Proactive</strong>: the list comes to the CSM every month</span>
+        <span><strong>Fully automatic</strong>: data in, HubSpot deals out</span>
+        <span><strong>0 duplicates</strong> on a rerun</span>
+      </div>
+      <figcaption>I built it live in 2 hours from a RevOps brief: a real problem, a fixed clock. The company, product, offers and data are illustrative, to keep the original brief confidential; the build is real.</figcaption>
+    </figure>
+
+    <h4>Under the hood</h4>
+    <ol class="flow uth">
+      <li><strong>Intake:</strong> every month it reads 5 data files: accounts (with renewal odds), usage, billing, products owned and CSM meeting notes. Broken records (a duplicate, a missing value, text where a number should be) are skipped and listed in a report, so nothing fails silently.</li>
+      <li><strong>Find:</strong> each of the 6 offers has its own clear rule for when to raise a deal. Example: usage is up 20%+ on last year <em>and</em> already over the contract. All 6 rules are in <em>Choosing the signals</em> below. Every deal shows why it exists: the numbers, or the customer's exact words with the meeting date.</li>
+      <li><strong>Check:</strong> first, <strong>accounts at risk of leaving get no upsell</strong>: renewal odds of 30% or less, or usage down 3 months in a row. The CSM sees them under "save it first" instead. Then, notes are read oldest to newest, and <strong>the most recent one counts</strong>. A customer asked for a product in August, then said "not now" in September? No deal. If they ask again later, the deal comes back. And if an account's data for the month is incomplete, it's skipped, never guessed.</li>
+      <li><strong>Rank:</strong> deals are ranked by yearly value, counted in full mid-contract and at half near renewal. One very large account can't fill a CSM's list: its value is capped at one year of its current fee. Deals that miss the top 5 wait for next month; after 3 months they're dropped.</li>
+      <li><strong>Deliver:</strong> it checks HubSpot first, so the same deal is never created twice, then creates all deals in one go. Built to be safe: a test mode that shows every deal and email without changing anything, emails that can only reach an approved test address (never a real person by mistake), and a saved record of every run.</li>
+    </ol>
+
+    <h4>Choosing the signals</h4>
+    <p class="lead">A bad signal costs more than a missed one: <strong>every false deal burns a CSM's time and trust in the list.</strong> So each rule asks <em>"would a CSM act on this?"</em>, not <em>"is there any hint?"</em></p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Signal type</th><th>Raises a deal when</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Usage tier upgrade<span class="sub">numbers only</span></td><td>Usage is up <strong>20%+ on last year</strong>, already <strong>over the contract</strong>, and the <strong>price hasn't changed in 6 months</strong></td><td><strong>All three, or no deal:</strong> the growth is real, they already use more than they pay for, and nobody has repriced them yet.</td></tr>
+          <tr><td>Numbers <em>or</em> a request<span class="sub">2 offers</span></td><td>The customer asks for it in a meeting, <strong>or the data shows the pain</strong> (for example, slow support or growing sales abroad)</td><td>Some needs never get said out loud, but they show up in the data.</td></tr>
+          <tr><td>Request only<span class="sub">3 offers</span></td><td>Only a <strong>clear request</strong> in a CSM meeting</td><td>The data can't show these needs coming. The interest has to come from the customer, not from a keyword.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>What every CSM gets</h4>
+    <figure class="digest wide">
+      <a href="upsell/email.png" target="_blank" rel="noopener"><img src="upsell/email.png" alt="Sample CSM email: five deals, each with a link to the HubSpot deal and the evidence, numbers or a dated quote"></a>
+      <figcaption>Every row says <strong>why</strong>: the numbers, or the customer's exact words with the meeting date. Click to open full size.<br><strong>Product A, B and C stand in for the real offers, which stay confidential</strong>, like the company and its data.</figcaption>
+    </figure>
+
+    <h4>Context, not keywords</h4>
+    <div class="card">
+      <p>In a meeting, a customer said: <em>"We're launching in a new country next quarter."</em> That's a clear signal for Product B, and a keyword filter would raise a deal.</p>
+      <p>But this customer <strong>already has Product B</strong>. The engine checks what every account already owns, logs it as "need seen, already has it", and <strong>no deal goes to the CSM</strong>. Nobody pitches a customer something they already pay for.</p>
+    </div>
+
+    <h4>What broke and how I fixed it</h4>
+    <div class="card">
+      <h5>1. Running the same month twice broke the 5-deal cap</h5>
+      <p>Each CSM should get at most 5 new deals a month. When I ran the same month a second time, some CSMs got more than 5.</p>
+      <p><strong>How I caught it:</strong> I ran September twice on purpose. Run 1 created each CSM's top 5. On run 2, those 5 were skipped correctly, but the engine thought the CSM still had 5 free slots and filled them with the next opportunities in line (#6, #7, #8…).</p>
+      <p><strong>Fix:</strong> before filling slots, the engine counts the deals already in HubSpot for that CSM and that month. 5 already there means 0 free slots. Run the same month again: 0 new deals.</p>
+      <p class="lesson">Lesson: test the second run, not just the first.</p>
+    </div>
+    <div class="card">
+      <h5>2. The email quoted the wrong part of the meeting note</h5>
+      <p>Each deal in the email shows its evidence. For meeting notes, the first version showed the beginning of the note. But notes usually open with small talk, and the actual request comes later.</p>
+      <p><strong>How I caught it:</strong> I read the emails the way a CSM would. One row said <em>"Quarterly review, usage is steady…"</em>, with nothing about why the deal existed.</p>
+      <p><strong>Fix:</strong> the email now quotes the exact sentence that raised the deal, with the meeting date, so a CSM can check it in seconds.</p>
+      <p class="lesson">Lesson: read the output as the user will, not as the builder.</p>
+    </div>
+    <div class="card">
+      <h5>3. I rewarded waiting, then removed it</h5>
+      <p>Deals that miss a CSM's top 5 wait in a queue. My first version gave them extra points for every month they waited.</p>
+      <p><strong>How I caught it:</strong> after a few monthly runs, small deals were climbing above bigger new ones just because they were older. A CSM wouldn't work those deals first, so the list was getting worse.</p>
+      <p><strong>Fix:</strong> no bonus for waiting. Priority is value and timing only, and a deal still not picked after 3 months is dropped; the moment has passed.</p>
+      <p class="lesson">Lesson: rank by what the user would act on, not by what's been waiting longest.</p>
+    </div>
+
+    <div class="howi">
+      <div class="label">How I built Upsell Radar</div>
+      <ul class="principles">
+      <li><strong>Five, not fifty.</strong> A CSM works a short list and ignores a long one, so the 5-deal limit is the point.</li>
+      <li><strong>Every deal carries its proof.</strong> The numbers, or the customer's exact words. Never a black box.</li>
+      <li><strong>Safe to run again.</strong> Running the same month twice creates nothing new.</li>
+      <li><strong>Test mode first.</strong> See every deal and email before anything is written to HubSpot.</li>
+      <li><strong>Rules where the path is predictable.</strong> Same data, same deals, every reason readable. Built with Claude Code.</li>
+      </ul>
+    </div>
+
+    <p class="codelink"><a class="btn secondary" href="https://github.com/alonmelzer/upsell-radar" target="_blank" rel="noopener">See the code on GitHub →</a></p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <a href="https://www.linkedin.com/in/alon-melzer/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/alonmelzer/ai-inbound-lead-scoring" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/alonmelzer" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
-
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(id,scroll){
+    if(!document.getElementById(id)) id='ai-inbound';
+    tabs.forEach(function(t){var on=t.dataset.target===id;t.setAttribute('aria-selected',on);document.getElementById(t.dataset.target).hidden=!on;});
+    if(scroll){var bar=document.querySelector('.switch');window.scrollTo({top:bar.offsetTop,behavior:'smooth'});}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.target);show(t.dataset.target,true);});});
+  show(location.hash.slice(1),false);
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),true);});
+})();
+</script>
 </body>
 </html>

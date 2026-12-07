@@ -122,9 +122,16 @@
   ol.uth li:nth-child(3)::before{background:#d9f7e3;color:#17703a;border:1px solid rgba(20,22,26,.08)}
   ol.uth li:nth-child(4)::before{background:#dbe9ff;color:#1f4fb3;border:1px solid rgba(20,22,26,.08)}
   ol.uth li:nth-child(5)::before{background:#e8e1ff;color:#5b3fc4;border:1px solid rgba(20,22,26,.08)}
+  .ur-swipe{display:none}
   @media (max-width:820px){
-    .ur-stages{grid-template-columns:1fr;gap:16px}
-    .st:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-13px;transform:translateX(-50%) rotate(135deg)}
+    /* phones: the five stages scroll left to right, one swipe per card */
+    .ur-stages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+               margin:0 -24px;padding:2px 24px 10px;scroll-padding:0 24px;scrollbar-width:none}
+    .ur-stages::-webkit-scrollbar{display:none}
+    .st{flex:0 0 68%;scroll-snap-align:start;padding:14px 12px 12px}
+    .st:not(:last-child)::after{right:-12px;width:9px;height:9px}
+    .st p{font-size:13.5px}
+    .ur-swipe{display:block;font-size:13px;color:var(--muted);margin-top:6px}
     .ur-strip{justify-content:flex-start;flex-direction:column;gap:4px}
   }
 
@@ -135,6 +142,13 @@
   .tab{flex:1;display:block;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;cursor:pointer;font:inherit;color:var(--ink)}
   .tab b{display:block;font-size:16px}
   .tab span{font-size:13px;color:var(--muted)}
+  .tab em{font-style:normal}
+  @media (max-width:640px){
+    .switch .wrap{padding-top:8px;padding-bottom:8px}
+    .tab{padding:9px 12px;text-align:center}
+    .tab b{font-size:15px}
+    .tab > span,.tab .lng{display:none}
+  }
   .tab:hover{border-color:#c9cdd6}
   .tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
   .tab[aria-selected=true] span{color:#c9ccd3}
@@ -160,7 +174,7 @@
 <div class="pick"><div class="wrap"><div class="label">Pick a build</div></div></div>
 <nav class="switch" role="tablist" aria-label="Choose a build">
   <div class="wrap">
-    <button class="tab" role="tab" aria-selected="true" aria-controls="ai-inbound" data-target="ai-inbound"><b>AI Inbound Lead Scoring</b><span>n8n · Claude API · AI agent · JavaScript code</span></button>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="ai-inbound" data-target="ai-inbound"><b>AI Inbound<em class="lng"> Lead Scoring</em></b><span>n8n · Claude API · AI agent · JavaScript code</span></button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="upsell-radar" data-target="upsell-radar"><b>Upsell Radar</b><span>Claude Code · Python · HubSpot API</span></button>
   </div>
 </nav>
@@ -292,6 +306,7 @@
           <div class="badge"><strong>61</strong> deals created</div>
         </div>
       </div>
+      <div class="ur-swipe">Swipe for all 5 steps →</div>
       <div class="ur-strip">
         <span><strong>Proactive</strong>: the list comes to the CSM every month</span>
         <span><strong>Fully automatic</strong>: data in, HubSpot deals out</span>

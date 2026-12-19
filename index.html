@@ -160,6 +160,155 @@
   .tab[aria-selected=true] span{color:#c9ccd3}
   .js .build[hidden]{display:none}
   section.build{padding-top:44px}
+  /* ===== Demo button + teaser ===== */
+  .btn.demo{background:var(--accent);color:#fff}
+  .demo-inline{margin-top:20px}
+  .demo-teaser{margin:28px 0 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    background:linear-gradient(135deg,#eef1ff,#f6f7f9);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+  .demo-teaser p{flex:1;min-width:220px;color:#333a46;font-size:16px}
+  .demo-teaser .btn{white-space:nowrap}
+
+  /* ===== Demo modal ===== */
+  .demo-modal{position:fixed;inset:0;background:rgba(14,16,22,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+  .demo-modal.on{display:flex}
+  .demo-box{width:min(1040px,100%);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+  .demo-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .demo-note{font-size:13px;color:var(--muted)}
+  .demo-x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted);padding:4px 8px}
+  .demo-viewport{position:relative;width:100%;overflow:hidden;background:#f3f4f7}
+  .demo-controls{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+  .demo-play{border:0;background:var(--ink);color:#fff;width:34px;height:30px;border-radius:6px;cursor:pointer;font-size:12px}
+  .demo-bar{flex:1;height:6px;background:#e4e6eb;border-radius:3px;cursor:pointer;position:relative}
+  .demo-fill{height:100%;background:var(--accent);border-radius:3px;width:0}
+  .demo-time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;width:34px}
+
+  /* ===== Stage (fixed 960x540, scaled) ===== */
+  .stage{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0;font-size:13px;line-height:1.4;color:#14161a;cursor:pointer;user-select:none}
+  .stage *{transition:all .45s ease}
+  .stage.instant, .stage.instant *{transition:none !important}
+  .apps{position:absolute;top:12px;left:16px;display:flex;gap:6px;z-index:5}
+  .app{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#fff;color:#8a90a0;border:1px solid #e4e6eb}
+  .app.on{background:#14161a;color:#fff;border-color:#14161a}
+  .scene{position:absolute;inset:48px 16px 64px;opacity:0;transform:translateY(8px);pointer-events:none}
+  .scene.on{opacity:1;transform:none}
+
+  /* Inbox */
+  .inbox{display:flex;height:100%;background:#fff;border:1px solid #e4e6eb;border-radius:12px;overflow:hidden}
+  .ib-side{width:130px;background:#f7f8fa;padding:14px 10px;border-right:1px solid #eceef2}
+  .ib-item{padding:6px 10px;border-radius:8px;color:#5b6170;font-size:12.5px;margin-bottom:2px}
+  .ib-item.on{background:#e3e8ff;color:#2a3fc7;font-weight:700}
+  .ib-main{flex:1;position:relative;overflow:hidden}
+  .mail{display:flex;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #f0f1f4;font-size:12.5px;white-space:nowrap}
+  .mail .m-from{width:140px;flex:none;font-weight:600}
+  .mail .m-sub{flex:1;overflow:hidden;text-overflow:ellipsis;color:#5b6170}
+  .mail .m-sub b{color:#14161a}
+  .mail .m-time{color:#8a90a0;font-size:11.5px}
+  .mail.old{color:#5b6170}.mail.old .m-from{font-weight:400}
+  .mail.new{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border-width:0;background:#f5f7ff}
+  .mail.new.in{max-height:50px;padding-top:11px;padding-bottom:11px;opacity:1;border-width:1px}
+  .mail.sel{background:#dfe5ff;box-shadow:inset 3px 0 0 #3d5afe}
+  .mail.read{background:#fff;box-shadow:none}.mail.read .m-sub b{font-weight:400;color:#5b6170}
+  .reader{position:absolute;inset:0;background:#fff;padding:18px 26px;transform:translateX(100%);overflow:hidden}
+  .reader.on{transform:none}
+  .r-sub{font-size:18px;font-weight:700}
+  .r-meta{color:#8a90a0;font-size:12px;margin:2px 0 10px}
+  .r-sec{opacity:0;transform:translateY(10px);margin-bottom:8px}
+  .r-sec.in{opacity:1;transform:none}
+  .r-h{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+  .r-h.a{color:#1c7a3a}.r-h.b{color:#a15c00}.r-h.c{color:#b42318}
+  .r-job{display:flex;gap:12px;background:#f7f8fa;border-radius:10px;padding:9px 12px}
+  .r-job p{color:#3a404c;font-size:12px;margin-top:2px}
+  .r-job i{font-style:normal;font-weight:700;color:#14161a}
+  .r-num{font-size:22px;font-weight:800;min-width:34px}
+  .r-job.sm{font-size:12.5px;color:#3a404c;align-items:center}
+  .toast{position:absolute;top:8px;right:12px;background:#14161a;color:#fff;padding:9px 14px;border-radius:10px;font-size:12.5px;
+    opacity:0;transform:translateY(-12px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .toast.on{opacity:1;transform:none}
+
+  /* Workflow */
+  .canvas{background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:16px 12px 10px;
+    background-image:radial-gradient(#e6e8ee 1px,transparent 1px);background-size:16px 16px}
+  .nodes{display:flex;align-items:flex-start}
+  .node{flex:none;width:86px;min-height:96px;background:#fff;border:2px solid #d5d9e2;border-radius:10px;padding:8px 6px 6px;text-align:center;position:relative}
+  .node b{display:block;font-size:11.5px;line-height:1.2}
+  .node small{display:block;font-size:10px;color:#8a90a0;margin-top:2px}
+  .node .dot{width:20px;height:20px;border-radius:50%;margin:0 auto 5px;background:#e4e6eb;position:relative}
+  .node .out{display:block;font-style:normal;font-size:10px;color:#1c7a3a;font-weight:700;margin-top:4px;min-height:13px;line-height:1.15}
+  .node.run{border-color:#3d5afe;box-shadow:0 0 0 4px rgba(61,90,254,.15)}
+  .node.run .dot{background:#3d5afe;animation:pulse .8s infinite}
+  .node.done{border-color:#22a447;background:#f0fbf3}
+  .node.done .dot{background:#22a447}
+  .node.done .dot::after{content:"✓";color:#fff;font-size:12px;font-weight:800;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  @keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+  .cv-h{font-size:11px;font-weight:700;color:#5b6170;margin:-6px 0 10px 2px;display:flex;gap:10px;align-items:center}
+  .cv-h span{font-weight:700;color:#3d5afe;background:#eef1ff;padding:1px 8px;border-radius:999px}
+  .cv-h span.ok{color:#1c7a3a;background:#e3f6e8}
+  .node.agent{border-style:dashed;border-color:#b9a7f5;background:#faf8ff}
+  .node.agent.run{border-color:#7c4dff;box-shadow:0 0 0 4px rgba(124,77,255,.18)}
+  .node.agent.run .dot{background:#7c4dff}
+  .node.agent.done{border-style:solid;border-color:#22a447;background:#f0fbf3}
+  .node .badge{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.08em;background:#7c4dff;color:#fff;padding:1px 6px;border-radius:4px}
+  .wire{flex:1;height:2px;background:#d5d9e2;margin-top:18px;min-width:8px}
+  .wire.lit{background:#22a447}
+  .sc-alldone .node, #sc-flow.alldone .node{box-shadow:0 0 0 4px rgba(34,164,71,.15)}
+
+  .jobs{display:flex;gap:10px;margin-top:12px}
+  .job{flex:1;background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:10px 12px;position:relative;opacity:0;transform:translateY(14px);min-height:186px}
+  .job.in{opacity:1;transform:none}
+  .job.dup{opacity:.35;filter:grayscale(1)}
+  .dupmark{position:absolute;left:10px;right:10px;bottom:12px;text-align:center;font-size:11px;font-weight:700;color:#5b6170;background:#eceef2;border-radius:6px;padding:4px;opacity:0}
+  .job.dup .dupmark{opacity:1}
+  .j-co{font-weight:800;font-size:14px}
+  .j-t{font-size:12px;color:#333a46;line-height:1.25;min-height:30px}
+  .j-l{font-size:11px;color:#8a90a0}
+  .j-row{display:flex;flex-direction:column;gap:5px;margin-top:7px;align-items:flex-start}
+  .j-src{font-size:11px;color:#3d5afe;min-height:15px}
+  .j-src u{text-decoration:none;font-weight:700}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;opacity:0;transform:scale(.6)}
+  .tag.show{opacity:1;transform:none}
+  .tag.a{background:#e3f6e8;color:#1c7a3a}.tag.b{background:#fff1d6;color:#a15c00}.tag.c{background:#fde8e8;color:#b42318}
+  .j-score{display:flex;align-items:center;gap:8px;margin-top:6px;min-height:34px}
+  .num{font-size:28px;font-weight:800;opacity:0}.num.show{opacity:1}
+  .j-route{font-size:12px;font-weight:800;opacity:0;margin-top:2px}
+  .j-route.show{opacity:1}.j-route.rA{color:#1c7a3a}.j-route.rB{color:#a15c00}.j-route.rC{color:#b42318}
+  .job.flip{border-color:#f3b4b4;box-shadow:0 0 0 4px rgba(180,35,24,.10)}
+  .callout{position:absolute;right:16px;bottom:-4px;width:330px;background:#14161a;color:#fff;border-radius:10px;padding:10px 14px;font-size:12.5px;
+    opacity:0;transform:translateY(10px);box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:3}
+  .callout.on{opacity:1;transform:none}
+
+  /* Sheet */
+  .sheet{background:#fff;border:1px solid #e4e6eb;border-radius:12px;overflow:hidden;height:100%}
+  .sh-title{padding:10px 14px;font-weight:700;border-bottom:1px solid #e4e6eb;background:#f4f9f5;color:#1c7a3a}
+  .sheet table{border-collapse:collapse;width:100%;font-size:12px}
+  .sheet th,.sheet td{border:1px solid #eceef2;padding:7px 8px;text-align:left;white-space:nowrap}
+  .sheet th{background:#f7f8fa;color:#5b6170;font-weight:600;font-size:11px}
+  .sheet td:first-child,.sheet th:first-child{width:28px;background:#f7f8fa;color:#8a90a0;text-align:center}
+  .sheet tr.old td{color:#8a90a0}
+  .sheet td.t{font-weight:800;text-align:center}
+  .sheet td.t.a{background:#e3f6e8;color:#1c7a3a}.sheet td.t.b{background:#fff1d6;color:#a15c00}.sheet td.t.c{background:#fde8e8;color:#b42318}
+  .sheet tr.old td.t{opacity:.6}
+  .sheet tr.nw td{opacity:0}
+  .sheet tr.nw.in td{opacity:1;animation:rowflash 1.2s ease}
+  @keyframes rowflash{0%{background:#dfe5ff}100%{}}
+  .stage.instant .sheet tr.nw.in td{animation:none}
+
+  /* Caption + end card */
+  .caption{position:absolute;left:16px;right:16px;bottom:14px;height:38px;display:flex;align-items:center;gap:10px;
+    font-size:16px;font-weight:600;opacity:0}
+  .caption.on{opacity:1}
+  .caption span{flex:none;width:26px;height:26px;border-radius:50%;background:#3d5afe;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .endcard{position:absolute;inset:0;background:rgba(20,22,26,.88);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none}
+  .endcard.on{opacity:1;pointer-events:auto}
+  .ec-t{font-size:32px;font-weight:800;letter-spacing:-.01em}
+  .ec-s{font-size:16px;color:#c9cdd6;margin:6px 0 20px}
+  .ec-b{border:0;background:#fff;color:#14161a;font-weight:700;font-size:15px;padding:10px 20px;border-radius:8px;cursor:pointer}
+
+  /* keep the site's global table styles out of the demo sheet */
+  .sheet table{min-width:0;font-size:12px}
+  .sheet th,.sheet td{text-transform:none;letter-spacing:normal;vertical-align:middle;border-bottom:1px solid #eceef2}
+  .sheet td:first-child{font-weight:400}
+  .demo-inline{margin-top:20px}
+
 </style>
 </head>
 <body>
@@ -191,13 +340,15 @@
     <p class="tagline">I run my own job search like a GTM motion: job alerts are inbound leads, I'm the product, and every lead is scored on how well I fit.</p>
 
     <div class="chips">
-      <span class="chip">n8n workflow automation</span>
-      <span class="chip">Claude API (Haiku + Sonnet)</span>
+      <span class="chip">n8n</span>
+      <span class="chip">Claude API</span>
       <span class="chip">AI agents</span>
-      <span class="chip">Structured JSON output</span>
-      <span class="chip">JavaScript code checks</span>
-      <span class="chip">Gmail &amp; Google Sheets APIs</span>
+      <span class="chip">Structured JSON</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">Gmail &amp; Sheets APIs</span>
     </div>
+
+    <a class="btn demo demo-inline" href="#demo" data-demo>▶ Watch the demo</a>
 
     <figure>
       <a class="arch" href="architecture.png" target="_blank" rel="noopener">
@@ -399,6 +550,255 @@
     <a href="https://github.com/alonmelzer" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
+<!-- ===== DEMO PLAYER (modal) ===== -->
+<div class="demo-modal" id="demoModal" aria-hidden="true" role="dialog" aria-label="Demo: the workflow running">
+  <div class="demo-box">
+    <div class="demo-top">
+      <div class="demo-note">Condensed replay of a real run: real jobs, scores and reasons from my pipeline.</div>
+      <button class="demo-x" id="demoClose" aria-label="Close demo">✕</button>
+    </div>
+    <div class="demo-viewport" id="demoViewport">
+      <div class="stage" id="stage"></div>
+    </div>
+    <div class="demo-controls">
+      <button class="demo-play" id="demoPlay" aria-label="Pause">❚❚</button>
+      <div class="demo-bar" id="demoBar"><div class="demo-fill" id="demoFill"></div></div>
+      <span class="demo-time" id="demoTime">0:00</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const W = 960, H = 540;
+  const JOBS = [
+    {id:'logz', co:'Logz.io', title:'Head of Business Operations', loc:'Tel Aviv', pre:'A', src:'jobs.lever.co', score:84, tier:'A', route:'Apply now'},
+    {id:'nuvei', co:'Nuvei', title:'Senior Director, Analytics & BI', loc:'Tel Aviv', pre:'A', src:'apply.workable.com', score:73, tier:'B', route:'Research'},
+    {id:'tab', co:'Taboola', title:'Revenue Operations Director', loc:'Tel Aviv', pre:'A', src:'taboola.com/careers', score:38, tier:'C', route:'Skip'},
+    {id:'cora', co:'Coralogix', title:'VP Business Applications', loc:'Ramat Gan', dup:true}
+  ];
+  const NODES = [
+    ['trigger','LinkedIn alert','Gmail trigger'],
+    ['extract','Extract jobs','Claude Haiku'],
+    ['dedupe','De-dup','Code in JavaScript'],
+    ['pre','Pre-score','Claude Haiku'],
+    ['agent','AI Agent: Research','Haiku + Tavily web search'],
+    ['verify','Verify source','Code in JavaScript'],
+    ['score','Final score','Claude Sonnet'],
+    ['route','Route','Code in JavaScript'],
+    ['save','Save to pipeline','Google Sheets']
+  ];
+
+  function build(){
+    const nodes = NODES.map((n,i)=>`
+      ${i?'<div class="wire" id="w-'+n[0]+'"></div>':''}
+      <div class="node${n[0]==='agent'?' agent':''}" id="n-${n[0]}">${n[0]==='agent'?'<i class="badge">AGENT</i>':''}<div class="dot"></div><b>${n[1]}</b><small>${n[2]}</small><em class="out" id="o-${n[0]}"></em></div>`).join('');
+    const cards = JOBS.map(j=>`
+      <div class="job" id="j-${j.id}">
+        <div class="j-co">${j.co}</div><div class="j-t">${j.title}</div><div class="j-l">${j.loc}</div>
+        <div class="j-row"><span class="tag pre" id="pre-${j.id}"></span><span class="j-src" id="src-${j.id}"></span></div>
+        <div class="j-score"><span class="num" id="num-${j.id}"></span><span class="tag tier" id="tier-${j.id}"></span></div>
+        <div class="j-route" id="route-${j.id}"></div>
+        ${j.dup?'<div class="dupmark">Already in pipeline · dropped</div>':''}
+      </div>`).join('');
+    document.getElementById('stage').innerHTML = `
+    <div class="apps">
+      <span class="app" id="tab-inbox">✉ Inbox</span><span class="app" id="tab-flow">⚙ n8n workflow</span><span class="app" id="tab-sheet">▦ Pipeline</span>
+    </div>
+
+    <div class="scene" id="sc-inbox">
+      <div class="inbox">
+        <div class="ib-side"><div class="ib-item on">Inbox</div><div class="ib-item">Starred</div><div class="ib-item">Job Alerts</div><div class="ib-item">Sent</div></div>
+        <div class="ib-main">
+          <div class="ib-list" id="ibList">
+            <div class="mail new" id="m-digest"><span class="m-from">Job digest</span><span class="m-sub"><b>Job digest: 1 Apply · 1 Research · 1 Skip</b> – 3 new scored jobs. 1 to apply now…</span><span class="m-time">now</span></div>
+            <div class="mail new" id="m-alert"><span class="m-from">LinkedIn Job Alerts</span><span class="m-sub"><b>“Head of Business Operations” at Logz.io and 3 more jobs</b> – Revenue Operations Director · Taboola…</span><span class="m-time">07:42</span></div>
+            <div class="mail old"><span class="m-from">LinkedIn Job Alerts</span><span class="m-sub">“AI Data Lead” at OurRitual and 4 more jobs</span><span class="m-time">Yesterday</span></div>
+            <div class="mail old"><span class="m-from">Job digest</span><span class="m-sub">Job digest: 0 Apply · 1 Research · 2 Skip</span><span class="m-time">Yesterday</span></div>
+            <div class="mail old"><span class="m-from">LinkedIn Job Alerts</span><span class="m-sub">“VP Operations” at Coralogix and 2 more jobs</span><span class="m-time">Tue</span></div>
+          </div>
+          <div class="reader" id="reader">
+            <div class="r-sub">Job digest: 1 Apply · 1 Research · 1 Skip</div>
+            <div class="r-meta">3 new scored jobs · the system recommends, I decide</div>
+            <div class="r-sec" id="r1"><div class="r-h a">Apply now (A)</div>
+              <div class="r-job"><span class="r-num">84</span><div><b>Head of Business Operations</b> · Logz.io · Tel Aviv
+                <p><i>Why:</i> Head-level BizOps at a B2B SaaS company. The core requirements (RevOps/BizOps leadership in scaling SaaS, GTM metrics, C-level work) are strongly backed by the CV.</p>
+                <p><i>Angle:</i> Lead with scaling Pentera from ~$10M to $100M+ ARR and running the CEO/CRO/board forecast and KPI cadence.</p>
+                <p><i>Gaps:</i> no Chief of Staff title; less ops outside GTM.</p></div></div></div>
+            <div class="r-sec" id="r2"><div class="r-h b">Research first (B)</div>
+              <div class="r-job"><span class="r-num">73</span><div><b>Senior Director, Analytics &amp; BI</b> · Nuvei · Tel Aviv
+                <p><i>Why:</i> target function, strong forecasting and BI fit. Held back by a must-have of 15+ years in payments forecasting.</p></div></div></div>
+            <div class="r-sec" id="r3"><div class="r-h c">Skipped by final score (C)</div>
+              <div class="r-job sm"><span class="r-num">38</span><div><b>Revenue Operations Director</b> · Taboola – despite the title, the job owns revenue close, billing, ASC 606 and SOX.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" id="toast">✉ New email · <b>Job digest: 1 Apply · 1 Research · 1 Skip</b></div>
+    </div>
+
+    <div class="scene" id="sc-flow">
+      <div class="canvas"><div class="cv-h">n8n · AI Inbound Lead Scoring &amp; Routing <span id="cv-status">● running</span></div><div class="nodes">${nodes}</div></div>
+      <div class="jobs">${cards}</div>
+      <div class="callout" id="callout"><b>Title said A.</b> The full job description is revenue close, billing and SOX – a finance role, not RevOps. <b>38 → Skip.</b></div>
+    </div>
+
+    <div class="scene" id="sc-sheet">
+      <div class="sheet">
+        <div class="sh-title">▦ Job Pipeline</div>
+        <table>
+          <tr><th></th><th>company</th><th>title</th><th>pre_tier</th><th>final_score</th><th>final_tier</th><th>route</th><th>jd_status</th></tr>
+          <tr class="old"><td>2</td><td>SQLink Group</td><td>AI &amp; Business Transformation Leader</td><td>B</td><td>58</td><td class="t b">B</td><td>Research</td><td>not_found</td></tr>
+          <tr class="old"><td>3</td><td>Mixtiles</td><td>Director Revenue Growth</td><td>B</td><td>52</td><td class="t c">C</td><td>Skip</td><td>found</td></tr>
+          <tr class="old"><td>4</td><td>Coralogix</td><td>VP Business Applications</td><td>B</td><td>50</td><td class="t c">C</td><td>Skip</td><td>found</td></tr>
+          <tr class="old"><td>5</td><td>OurRitual</td><td>AI Data Lead</td><td>B</td><td>60</td><td class="t b">B</td><td>Research</td><td>found</td></tr>
+          <tr class="nw" id="row-logz"><td>6</td><td>Logz.io</td><td>Head of Business Operations</td><td>A</td><td>84</td><td class="t a">A</td><td>Apply now</td><td>found</td></tr>
+          <tr class="nw" id="row-nuvei"><td>7</td><td>Nuvei</td><td>Senior Director, Analytics &amp; BI</td><td>A</td><td>73</td><td class="t b">B</td><td>Research</td><td>found</td></tr>
+          <tr class="nw" id="row-tab"><td>8</td><td>Taboola</td><td>Revenue Operations Director</td><td>A</td><td>38</td><td class="t c">C</td><td>Skip</td><td>found</td></tr>
+          <tr class="empty"><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="caption" id="caption"></div>
+    <div class="endcard" id="endcard">
+      <div class="ec-t">The system recommends. I decide.</div>
+      <div class="ec-s">Every alert read, researched, scored and routed automatically.</div>
+      <button class="ec-b" id="replay">↻ Replay</button>
+    </div>`;
+    document.getElementById('replay').onclick = ()=>{seek(0);play();};
+  }
+
+  // ---------- helpers ----------
+  const $ = id => document.getElementById(id);
+  let instant = false;
+  function scene(name){
+    ['inbox','flow','sheet'].forEach(s=>{
+      $('sc-'+s).classList.toggle('on', s===name);
+      $('tab-'+s).classList.toggle('on', s===name);
+    });
+  }
+  function cap(t){ $('caption').innerHTML = t; $('caption').classList.add('on'); }
+  function node(id, state, out){
+    const n = $('n-'+id); n.classList.remove('run','done'); n.classList.add(state);
+    const w = $('w-'+id); if(w) w.classList.add('lit');
+    if(out!==undefined) $('o-'+id).textContent = out;
+  }
+  function add(id, cls){ $(id).classList.add(cls); }
+  function setTag(id, txt, cls){ const e=$(id); e.textContent=txt; e.className='tag '+cls+' show'; }
+  function countTo(id, val){
+    const e = $(id);
+    if(instant){ e.textContent = val; e.classList.add('show'); return; }
+    e.classList.add('show'); const t0 = performance.now();
+    (function f(now){ const p = Math.min(1,(now-t0)/700); e.textContent = Math.round(val*p); if(p<1 && running) requestAnimationFrame(f); else e.textContent = val; })(t0);
+  }
+
+  // ---------- timeline (seconds) ----------
+  const S = [
+    [0.0, ()=>{ scene('inbox'); cap('<span>1</span> A LinkedIn job alert lands in my inbox'); }],
+    [0.9, ()=>add('m-alert','in')],
+    [2.6, ()=>{ add('m-alert','sel'); cap('<span>2</span> The n8n workflow picks it up automatically'); }],
+    [3.8, ()=>{ scene('flow'); node('trigger','run'); }],
+    [4.5, ()=>node('trigger','done','1 new alert')],
+    [4.8, ()=>{ node('extract','run'); cap('<span>3</span> Claude Haiku turns the email into structured jobs'); }],
+    [5.9, ()=>{ node('extract','done','4 jobs'); JOBS.forEach(j=>add('j-'+j.id,'in')); }],
+    [6.5, ()=>{ node('dedupe','run'); cap('<span>4</span> Repeats are dropped before any AI spend'); }],
+    [7.3, ()=>{ node('dedupe','done','1 repeat dropped'); add('j-cora','dup'); }],
+    [7.8, ()=>{ node('pre','run'); cap('<span>5</span> A cheap model pre-scores every job on its title'); }],
+    [8.2, ()=>setTag('pre-logz','Pre-score A','a')],
+    [8.5, ()=>setTag('pre-nuvei','Pre-score A','a')],
+    [8.8, ()=>setTag('pre-tab','Pre-score A','a')],
+    [9.2, ()=>node('pre','done','3 qualified')],
+    [9.6, ()=>{ node('agent','run'); cap('<span>6</span> An AI agent searches the web, then opens and reads each full job description'); }],
+    [9.8, ()=>{ $('src-logz').textContent='🔎 searching…'; }],
+    [10.2,()=>{ $('src-nuvei').textContent='🔎 searching…'; }],
+    [10.6,()=>{ $('src-tab').textContent='🔎 searching…'; }],
+    [11.1,()=>{ $('src-logz').innerHTML='✓ read <u>jobs.lever.co</u>'; }],
+    [11.7,()=>{ $('src-nuvei').innerHTML='✓ read <u>apply.workable.com</u>'; }],
+    [12.4,()=>{ $('src-tab').innerHTML='✓ read <u>taboola.com/careers</u>'; }],
+    [12.8,()=>node('agent','done','3/3 descriptions found')],
+    [13.3,()=>{ node('verify','run'); cap('<span>7</span> Code verifies the agent really opened each source'); }],
+    [14.3,()=>node('verify','done','3/3 URLs verified')],
+    [14.7,()=>{ node('score','run'); cap('<span>8</span> Claude Sonnet scores each role 0–100 against my CV'); }],
+    [15.2,()=>{ countTo('num-logz',84); }],
+    [15.8,()=>setTag('tier-logz','A','a')],
+    [16.0,()=>{ countTo('num-nuvei',73); }],
+    [16.6,()=>setTag('tier-nuvei','B','b')],
+    [16.8,()=>{ countTo('num-tab',38); }],
+    [17.4,()=>{ setTag('tier-tab','C','c'); add('j-tab','flip'); add('callout','on'); cap('<span>9</span> Judgment, not keyword matching'); }],
+    [20.0,()=>{ node('score','done','3 scored'); $('callout').classList.remove('on'); node('route','run'); cap('<span>10</span> Code sets the tier and the next step'); }],
+    [20.5,()=>{ ['logz','nuvei','tab'].forEach(id=>{ const j=JOBS.find(x=>x.id===id); const r=$('route-'+id); r.textContent='→ '+j.route; r.className='j-route show r'+j.tier; }); }],
+    [21.0,()=>{ node('route','done','3 routed'); node('save','run'); }],
+    [21.6,()=>{ scene('sheet'); cap('<span>11</span> Every job is saved to my pipeline'); }],
+    [22.2,()=>add('row-logz','in')],
+    [22.7,()=>add('row-nuvei','in')],
+    [23.2,()=>add('row-tab','in')],
+    [24.0,()=>{ node('save','done','3 rows added'); scene('flow'); add('sc-flow','alldone'); cap('<span>✓</span> Every step green. Run complete.'); $('cv-status').textContent='✓ succeeded'; $('cv-status').className='ok'; }],
+    [25.8,()=>{ scene('inbox'); add('m-alert','read'); cap('<span>12</span> Then a digest email lands in my inbox'); }],
+    [26.3,()=>{ add('toast','on'); add('m-digest','in'); }],
+    [28.4,()=>{ $('toast').classList.remove('on'); add('m-digest','sel'); }],
+    [29.0,()=>{ add('reader','on'); cap('<span>13</span> What to apply to, what to research, what to skip, and why'); }],
+    [29.5,()=>add('r1','in')],
+    [30.8,()=>add('r2','in')],
+    [31.9,()=>add('r3','in')],
+    [36.9,()=>{ $('caption').classList.remove('on'); add('endcard','on'); }]
+  ];
+  const TOTAL = 37.9;
+
+  // ---------- player ----------
+  let t = 0, idx = 0, running = false, last = 0;
+  function seek(target){
+    build(); idx = 0; t = 0;
+    instant = true; $('stage').classList.add('instant');
+    while(idx < S.length && S[idx][0] <= target){ S[idx][1](); idx++; }
+    t = target; instant = false;
+    void $('stage').offsetWidth; $('stage').classList.remove('instant');
+    ui();
+  }
+  function ui(){
+    $('demoFill').style.width = Math.min(100, t/TOTAL*100)+'%';
+    const s = Math.floor(t); $('demoTime').textContent = '0:'+String(s).padStart(2,'0');
+    $('demoPlay').textContent = running ? '❚❚' : '▶';
+  }
+  function tick(now){
+    if(!running) return;
+    t += Math.min(0.1,(now-last)/1000); last = now;
+    while(idx < S.length && S[idx][0] <= t){ S[idx][1](); idx++; }
+    if(t >= TOTAL){ t = TOTAL; running = false; }
+    ui(); if(running) requestAnimationFrame(tick);
+  }
+  function play(){ if(t >= TOTAL) seek(0); running = true; last = performance.now(); requestAnimationFrame(tick); ui(); }
+  function pause(){ running = false; ui(); }
+
+  function fit(){
+    const vp = $('demoViewport'); const s = vp.clientWidth / W;
+    $('stage').style.transform = 'scale('+s+')'; vp.style.height = (H*s)+'px';
+  }
+  function open(){
+    $('demoModal').classList.add('on'); $('demoModal').setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden'; fit(); seek(0); play();
+  }
+  function close(){
+    pause(); $('demoModal').classList.remove('on'); $('demoModal').setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+
+  document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); open(); }));
+  $('demoClose').onclick = close;
+  $('demoModal').addEventListener('click', e=>{ if(e.target.id==='demoModal') close(); });
+  document.addEventListener('keydown', e=>{ if(!$('demoModal').classList.contains('on')) return;
+    if(e.key==='Escape') close(); if(e.key===' '){ e.preventDefault(); running?pause():play(); } });
+  $('demoPlay').onclick = ()=> running ? pause() : play();
+  $('stage').addEventListener('click', e=>{ if(e.target.id!=='replay') (running?pause():play()); });
+  $('demoBar').addEventListener('click', e=>{
+    const r = e.currentTarget.getBoundingClientRect(); const was = running; running = false;
+    seek(Math.max(0, Math.min(TOTAL, (e.clientX-r.left)/r.width*TOTAL))); if(was) play();
+  });
+  window.addEventListener('resize', ()=>{ if($('demoModal').classList.contains('on')) fit(); });
+  window.__demo = {seek, play, pause, open};
+  if(location.hash === '#demo') window.addEventListener('load', open);
+})();
+</script>
+
 <script>
 document.documentElement.classList.add('js');
 (function(){

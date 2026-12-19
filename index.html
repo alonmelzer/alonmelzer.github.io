@@ -309,6 +309,143 @@
   .sheet td:first-child{font-weight:400}
   .demo-inline{margin-top:20px}
 
+  /* ===== Upsell Radar demo: everything below is prefixed ud- or scoped to #udStage ===== */
+  #udStage .ud-files{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  #udStage .ud-file{background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:12px;opacity:0;transform:translateY(14px)}
+  #udStage .ud-file.in{opacity:1;transform:none}
+  #udStage .ud-file i{font-style:normal;display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;color:#1c7a3a;background:#e3f6e8;border-radius:4px;padding:1px 6px}
+  #udStage .ud-file b{display:block;font-size:12.5px;margin-top:8px}
+  #udStage .ud-file p{font-size:11.5px;color:#5b6170;min-height:32px;line-height:1.35}
+  #udStage .ud-file small{display:block;font-size:11px;color:#8a90a0;margin-top:6px;font-variant-numeric:tabular-nums}
+  #udStage .ud-low{display:flex;gap:12px;margin-top:14px}
+  #udStage .ud-big{width:250px;flex:none;background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:18px 18px 14px;opacity:0;transform:translateY(10px)}
+  #udStage .ud-big.in{opacity:1;transform:none}
+  #udStage .ud-big b{display:block;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.02em;opacity:0}
+  #udStage .ud-big b.show{opacity:1}
+  #udStage .ud-big span{display:block;color:#5b6170;font-size:14px;margin-top:4px}
+  #udStage .ud-report{flex:1;background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:12px 14px;opacity:0;transform:translateY(10px)}
+  #udStage .ud-report.in{opacity:1;transform:none}
+  #udStage .ud-rh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b42318;margin-bottom:7px}
+  #udStage .ud-bad{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#fdf3f2;border-radius:6px;padding:5px 8px;margin-bottom:5px;color:#3a404c}
+  #udStage .ud-also{font-size:11.5px;color:#5b6170;margin-top:7px}
+
+  #udStage .ud-runh{font-size:11px;font-weight:700;color:#5b6170;margin:0 0 8px 2px;display:flex;gap:10px;align-items:center}
+  #udStage .ud-runh span{color:#3d5afe;background:#eef1ff;padding:1px 8px;border-radius:999px}
+  #udStage .ud-runh span.ok{color:#1c7a3a;background:#e3f6e8}
+  #udStage .ud-pipe{display:flex;gap:8px}
+  #udStage .ud-step{flex:1;background:#fff;border:2px solid #e4e6eb;border-radius:10px;padding:6px 10px 5px}
+  #udStage .ud-step span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a90a0}
+  #udStage .ud-step em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#1c7a3a;min-height:17px;white-space:nowrap}
+  #udStage .ud-step.run{border-color:#3d5afe;box-shadow:0 0 0 4px rgba(61,90,254,.15)}
+  #udStage .ud-step.run span{color:#3d5afe}
+  #udStage .ud-step.done{border-color:#22a447;background:#f0fbf3}
+  #udStage .ud-step.done span{color:#1c7a3a}
+  #udStage .ud-step.done span::before{content:"✓ "}
+  #udStage .ud-pipe.alldone .ud-step{box-shadow:0 0 0 4px rgba(34,164,71,.15)}
+  #udStage .ud-panels{position:relative;height:330px;margin-top:12px}
+  #udStage .ud-panel{position:absolute;inset:0;opacity:0;transform:translateY(8px)}
+  #udStage .ud-panel.on{opacity:1;transform:none}
+
+  #udStage .ud-offers{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#5b6170;margin-bottom:10px;flex-wrap:wrap}
+  #udStage .ud-offer{padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #e4e6eb;font-weight:600;color:#8a90a0}
+  #udStage .ud-offer.hit{background:#e3f6e8;border-color:#bfe6cb;color:#1c7a3a}
+  #udStage .ud-cards{display:flex;gap:12px}
+  #udStage .ud-card{flex:1;background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:12px 14px;opacity:0;transform:translateY(14px);min-height:236px}
+  #udStage .ud-card.in{opacity:1;transform:none}
+  #udStage .ud-card.dead{border-color:#f3b4b4;box-shadow:0 0 0 4px rgba(180,35,24,.10)}
+  #udStage .ud-card.wide{flex:1.25}
+  #udStage .ud-acc{font-weight:800;font-size:14px}
+  #udStage .ud-acc small{font-weight:600;font-size:11.5px;color:#8a90a0;margin-left:6px}
+  #udStage .ud-kind{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a14d0b;margin-bottom:4px}
+  #udStage .ud-ck{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:5px 0;color:#8a90a0;border-bottom:1px solid #f3f4f6}
+  #udStage .ud-ck i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #c9cdd6;font-style:normal;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px}
+  #udStage .ud-ck.ok{color:#14161a}
+  #udStage .ud-ck.ok i{background:#22a447;border-color:#22a447;color:#fff}
+  #udStage .ud-ck.bad{color:#14161a}
+  #udStage .ud-ck.bad i{background:#b42318;border-color:#b42318;color:#fff}
+  #udStage .ud-ck small{color:#8a90a0}
+  #udStage .ud-quote{background:#f7f8fa;border-left:3px solid #3d5afe;border-radius:6px;padding:8px 10px;font-size:12.5px;margin-top:6px;color:#3a404c}
+  #udStage .ud-quote small{display:block;font-size:11px;color:#8a90a0;font-weight:700;margin-bottom:2px}
+  #udStage .ud-quote mark{background:transparent;color:inherit;border-radius:3px;padding:0 2px}
+  #udStage .ud-quote mark.lit{background:#fff1b8;color:#14161a}
+  #udStage .ud-res{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:6px;opacity:0;transform:scale(.7)}
+  #udStage .ud-res.show{opacity:1;transform:none}
+  #udStage .ud-res.go{background:#e3f6e8;color:#1c7a3a}
+  #udStage .ud-res.maybe{background:#fff1d6;color:#a15c00}
+  #udStage .ud-res.no{background:#fde8e8;color:#b42318}
+  #udStage .ud-res.gone{opacity:.35;text-decoration:line-through}
+  #udStage .ud-sum{margin-top:10px;font-size:12.5px;color:#3a404c;opacity:0}
+  #udStage .ud-sum.in{opacity:1}
+  #udStage .ud-callout{position:absolute;right:0;bottom:44px;width:340px;background:#14161a;color:#fff;border-radius:10px;padding:10px 14px;font-size:12.5px;
+    opacity:0;transform:translateY(10px);box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:3}
+  #udStage .ud-callout.on{opacity:1;transform:none}
+
+  #udStage .ud-rank{background:#fff;border:1px solid #e4e6eb;border-radius:12px;padding:10px 14px}
+  #udStage .ud-rk-h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:4px}
+  #udStage .ud-rk-h span{font-size:12px;font-weight:700;color:#1f4fb3;background:#dbe9ff;border-radius:999px;padding:2px 10px}
+  #udStage .ud-row{display:grid;grid-template-columns:30px 90px 1fr 100px 150px;gap:8px;padding:6px 4px;border-bottom:1px solid #f0f1f4;font-size:12.5px;align-items:center;opacity:0;transform:translateX(-10px)}
+  #udStage .ud-row.in{opacity:1;transform:none}
+  #udStage .ud-row.hd{opacity:1;transform:none;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a90a0}
+  #udStage .ud-row b{font-variant-numeric:tabular-nums}
+  #udStage .ud-row.q{opacity:.4}
+  #udStage .ud-row .ud-qt{font-size:11px;font-weight:700;color:#5b6170}
+  #udStage .ud-cut{height:0;border-top:2px dashed #3d5afe;margin:6px 0;position:relative;opacity:0}
+  #udStage .ud-cut.in{opacity:1}
+  #udStage .ud-cut span{position:absolute;right:0;top:-11px;background:#3d5afe;color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+
+  #udStage .ud-crm{display:flex;height:100%;background:#fff;border:1px solid #e4e6eb;border-radius:12px;overflow:hidden}
+  #udStage .ud-crm-nav{width:118px;flex:none;background:#26303c;color:#b9c2ce;padding:14px 10px;font-size:12.5px}
+  #udStage .ud-crm-nav div{padding:6px 10px;border-radius:6px;margin-bottom:2px}
+  #udStage .ud-crm-nav div.on{background:rgba(255,255,255,.12);color:#fff;font-weight:700}
+  #udStage .ud-crm-main{flex:1;padding:14px 18px;position:relative}
+  #udStage .ud-crm-h{display:flex;align-items:center;gap:10px}
+  #udStage .ud-crm-h b{font-size:18px}
+  #udStage .ud-crm-h span{font-size:12px;font-weight:700;color:#5b6170;background:#f0f1f4;border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
+  #udStage .ud-check{font-size:12.5px;font-weight:600;background:#eef1ff;color:#2a3fc7;border-radius:8px;padding:7px 10px;margin:10px 0 8px;opacity:0}
+  #udStage .ud-check.in{opacity:1}
+  #udStage .ud-check.ok{background:#e3f6e8;color:#1c7a3a}
+  #udStage .ud-dg{display:grid;grid-template-columns:1fr 100px 100px 90px;gap:8px;padding:0 10px;font-size:12.5px;align-items:center;border-bottom:1px solid #f0f1f4}
+  #udStage .ud-dg.hd{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a90a0;background:#f7f8fa;padding-top:7px;padding-bottom:7px}
+  #udStage .ud-dg.nw{max-height:0;opacity:0;padding-top:0;padding-bottom:0;background:#f5f7ff;overflow:hidden}
+  #udStage .ud-dg.nw.in{max-height:40px;opacity:1;padding-top:8px;padding-bottom:8px}
+  #udStage .ud-dg.nw.in.old{background:#fff}
+  #udStage .ud-dg .ud-dn{color:#2a3fc7;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #udStage .ud-dg b{font-variant-numeric:tabular-nums}
+  #udStage .ud-more{font-size:12.5px;color:#5b6170;padding:8px 10px;opacity:0}
+  #udStage .ud-more.in{opacity:1}
+  #udStage .ud-rerun{position:absolute;right:18px;bottom:14px;background:#14161a;color:#fff;border-radius:10px;padding:9px 14px;font-size:12.5px;opacity:0;transform:translateY(10px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  #udStage .ud-rerun.on{opacity:1;transform:none}
+
+  #udStage .ud-inbox{display:flex;height:100%;background:#fff;border:1px solid #e4e6eb;border-radius:12px;overflow:hidden}
+  #udStage .ud-ib-side{width:118px;flex:none;background:#f7f8fa;padding:14px 10px;border-right:1px solid #eceef2}
+  #udStage .ud-ib-side div{padding:6px 10px;border-radius:8px;color:#5b6170;font-size:12.5px;margin-bottom:2px}
+  #udStage .ud-ib-side div.on{background:#e3e8ff;color:#2a3fc7;font-weight:700}
+  #udStage .ud-ib-main{flex:1;position:relative;overflow:hidden}
+  #udStage .ud-mail{display:flex;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #f0f1f4;font-size:12.5px;white-space:nowrap;
+    max-height:0;padding-top:0;padding-bottom:0;opacity:0;border-width:0;background:#f5f7ff}
+  #udStage .ud-mail.in{max-height:50px;padding-top:11px;padding-bottom:11px;opacity:1;border-width:1px}
+  #udStage .ud-mail.sel{background:#dfe5ff;box-shadow:inset 3px 0 0 #3d5afe}
+  #udStage .ud-mail .ud-from{width:120px;flex:none;font-weight:600}
+  #udStage .ud-mail .ud-msub{flex:1;overflow:hidden;text-overflow:ellipsis;color:#5b6170}
+  #udStage .ud-mail .ud-msub b{color:#14161a}
+  #udStage .ud-mail .ud-mt{color:#8a90a0;font-size:11.5px}
+  #udStage .ud-skel{display:flex;gap:12px;align-items:center;padding:15px 16px;border-bottom:1px solid #f0f1f4}
+  #udStage .ud-skel i{display:block;height:8px;border-radius:4px;background:#eceef2}
+  #udStage .ud-reader{position:absolute;inset:0;background:#fff;padding:12px 18px;transform:translateX(100%);overflow:hidden}
+  #udStage .ud-reader.on{transform:none}
+  #udStage .ud-r-sub{font-size:16px;font-weight:700}
+  #udStage .ud-r-meta{color:#8a90a0;font-size:11.5px;margin:1px 0 6px}
+  #udStage .ud-r-p{font-size:11.5px;color:#3a404c;margin-bottom:6px}
+  #udStage .ud-et{display:grid;grid-template-columns:56px 92px 62px 66px 42px 54px 1fr 58px;gap:6px;padding:5px 6px;font-size:11px;line-height:1.3;border-bottom:1px solid #e4e6eb;align-items:start}
+  #udStage .ud-et.hd{background:#f3f4f7;font-weight:700;font-size:10.5px;color:#3a404c}
+  #udStage .ud-et.rw{opacity:0;transform:translateY(8px)}
+  #udStage .ud-et.rw.in{opacity:1;transform:none}
+  #udStage .ud-et .r{text-align:right;font-variant-numeric:tabular-nums}
+  #udStage .ud-et u{color:#2a3fc7;white-space:nowrap}
+  #udStage .ud-r-foot{font-size:11.5px;font-weight:700;margin-top:7px;opacity:0}
+  #udStage .ud-r-foot.in{opacity:1}
+  #udStage .ud-r-foot p + p{margin-top:4px}
+
 </style>
 </head>
 <body>
@@ -421,6 +558,8 @@
       <span class="chip">HubSpot CRM API</span>
       <span class="chip">Signal rules: usage, billing, meeting notes</span>
     </div>
+
+    <a class="btn demo demo-inline" href="#demo-upsell" data-demo-upsell>▶ Watch the demo</a>
 
     <div class="stats">
       <div><b>180</b><span>accounts read</span></div>
@@ -569,8 +708,67 @@
 </div>
 
 <script>
+// Shared demo player: one modal + one 960x540 stage per demo, ids passed in (AI Inbound and Upsell Radar)
+function createDemoPlayer(o){
+  const W = 960, H = 540, S = o.steps, TOTAL = o.total;
+  const $ = id => document.getElementById(id);
+  const P = {instant:false, running:false};
+  let t = 0, idx = 0, last = 0;
+  function seek(target){
+    o.build(); $(o.replay).onclick = ()=>{seek(0);play();};
+    idx = 0; t = 0;
+    P.instant = true; $(o.stage).classList.add('instant');
+    while(idx < S.length && S[idx][0] <= target){ S[idx][1](); idx++; }
+    t = target; P.instant = false;
+    void $(o.stage).offsetWidth; $(o.stage).classList.remove('instant');
+    ui();
+  }
+  function ui(){
+    $(o.fill).style.width = Math.min(100, t/TOTAL*100)+'%';
+    const s = Math.floor(t); $(o.time).textContent = '0:'+String(s).padStart(2,'0');
+    $(o.play).textContent = P.running ? '❚❚' : '▶';
+  }
+  function tick(now){
+    if(!P.running) return;
+    t += Math.min(0.1,(now-last)/1000); last = now;
+    while(idx < S.length && S[idx][0] <= t){ S[idx][1](); idx++; }
+    if(t >= TOTAL){ t = TOTAL; P.running = false; }
+    ui(); if(P.running) requestAnimationFrame(tick);
+  }
+  function play(){ if(t >= TOTAL) seek(0); P.running = true; last = performance.now(); requestAnimationFrame(tick); ui(); }
+  function pause(){ P.running = false; ui(); }
+
+  function fit(){
+    const vp = $(o.viewport); const s = vp.clientWidth / W;
+    $(o.stage).style.transform = 'scale('+s+')'; vp.style.height = (H*s)+'px';
+  }
+  function open(){
+    $(o.modal).classList.add('on'); $(o.modal).setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden'; fit(); seek(0); play();
+  }
+  function close(){
+    pause(); $(o.modal).classList.remove('on'); $(o.modal).setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+
+  document.querySelectorAll(o.openers).forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); open(); }));
+  $(o.close).onclick = close;
+  $(o.modal).addEventListener('click', e=>{ if(e.target.id===o.modal) close(); });
+  document.addEventListener('keydown', e=>{ if(!$(o.modal).classList.contains('on')) return;
+    if(e.key==='Escape') close(); if(e.key===' '){ e.preventDefault(); P.running?pause():play(); } });
+  $(o.play).onclick = ()=> P.running ? pause() : play();
+  $(o.stage).addEventListener('click', e=>{ if(e.target.id!==o.replay) (P.running?pause():play()); });
+  $(o.bar).addEventListener('click', e=>{
+    const r = e.currentTarget.getBoundingClientRect(); const was = P.running; P.running = false;
+    seek(Math.max(0, Math.min(TOTAL, (e.clientX-r.left)/r.width*TOTAL))); if(was) play();
+  });
+  window.addEventListener('resize', ()=>{ if($(o.modal).classList.contains('on')) fit(); });
+  return Object.assign(P, {seek, play, pause, open, close});
+}
+</script>
+
+<script>
 (function(){
-  const W = 960, H = 540;
   const JOBS = [
     {id:'logz', co:'Logz.io', title:'Head of Business Operations', loc:'Tel Aviv', pre:'A', src:'jobs.lever.co', score:84, tier:'A', route:'Apply now'},
     {id:'nuvei', co:'Nuvei', title:'Senior Director, Analytics & BI', loc:'Tel Aviv', pre:'A', src:'apply.workable.com', score:73, tier:'B', route:'Research'},
@@ -665,12 +863,10 @@
       <div class="ec-s">Every alert read, researched, scored and routed automatically.</div>
       <button class="ec-b" id="replay">↻ Replay</button>
     </div>`;
-    document.getElementById('replay').onclick = ()=>{seek(0);play();};
   }
 
   // ---------- helpers ----------
   const $ = id => document.getElementById(id);
-  let instant = false;
   function scene(name){
     ['inbox','flow','sheet'].forEach(s=>{
       $('sc-'+s).classList.toggle('on', s===name);
@@ -687,9 +883,9 @@
   function setTag(id, txt, cls){ const e=$(id); e.textContent=txt; e.className='tag '+cls+' show'; }
   function countTo(id, val){
     const e = $(id);
-    if(instant){ e.textContent = val; e.classList.add('show'); return; }
+    if(P.instant){ e.textContent = val; e.classList.add('show'); return; }
     e.classList.add('show'); const t0 = performance.now();
-    (function f(now){ const p = Math.min(1,(now-t0)/700); e.textContent = Math.round(val*p); if(p<1 && running) requestAnimationFrame(f); else e.textContent = val; })(t0);
+    (function f(now){ const p = Math.min(1,(now-t0)/700); e.textContent = Math.round(val*p); if(p<1 && P.running) requestAnimationFrame(f); else e.textContent = val; })(t0);
   }
 
   // ---------- timeline (seconds) ----------
@@ -744,58 +940,283 @@
   ];
   const TOTAL = 37.9;
 
-  // ---------- player ----------
-  let t = 0, idx = 0, running = false, last = 0;
-  function seek(target){
-    build(); idx = 0; t = 0;
-    instant = true; $('stage').classList.add('instant');
-    while(idx < S.length && S[idx][0] <= target){ S[idx][1](); idx++; }
-    t = target; instant = false;
-    void $('stage').offsetWidth; $('stage').classList.remove('instant');
-    ui();
-  }
-  function ui(){
-    $('demoFill').style.width = Math.min(100, t/TOTAL*100)+'%';
-    const s = Math.floor(t); $('demoTime').textContent = '0:'+String(s).padStart(2,'0');
-    $('demoPlay').textContent = running ? '❚❚' : '▶';
-  }
-  function tick(now){
-    if(!running) return;
-    t += Math.min(0.1,(now-last)/1000); last = now;
-    while(idx < S.length && S[idx][0] <= t){ S[idx][1](); idx++; }
-    if(t >= TOTAL){ t = TOTAL; running = false; }
-    ui(); if(running) requestAnimationFrame(tick);
-  }
-  function play(){ if(t >= TOTAL) seek(0); running = true; last = performance.now(); requestAnimationFrame(tick); ui(); }
-  function pause(){ running = false; ui(); }
+  // ---------- player (shared) ----------
+  const P = createDemoPlayer({modal:'demoModal', viewport:'demoViewport', stage:'stage', play:'demoPlay', bar:'demoBar', fill:'demoFill',
+    time:'demoTime', close:'demoClose', replay:'replay', openers:'[data-demo]', build, steps:S, total:TOTAL});
+  window.__demo = {seek:P.seek, play:P.play, pause:P.pause, open:P.open};
+  if(location.hash === '#demo') window.addEventListener('load', P.open);
+})();
+</script>
 
-  function fit(){
-    const vp = $('demoViewport'); const s = vp.clientWidth / W;
-    $('stage').style.transform = 'scale('+s+')'; vp.style.height = (H*s)+'px';
-  }
-  function open(){
-    $('demoModal').classList.add('on'); $('demoModal').setAttribute('aria-hidden','false');
-    document.body.style.overflow='hidden'; fit(); seek(0); play();
-  }
-  function close(){
-    pause(); $('demoModal').classList.remove('on'); $('demoModal').setAttribute('aria-hidden','true');
-    document.body.style.overflow='';
+<!-- ===== DEMO PLAYER: Upsell Radar (modal, ids prefixed ud) ===== -->
+<div class="demo-modal" id="udModal" aria-hidden="true" role="dialog" aria-label="Demo: Upsell Radar running">
+  <div class="demo-box">
+    <div class="demo-top">
+      <div class="demo-note">Replay of a real run on the sample data.</div>
+      <button class="demo-x" id="udClose" aria-label="Close demo">✕</button>
+    </div>
+    <div class="demo-viewport" id="udViewport">
+      <div class="stage" id="udStage"></div>
+    </div>
+    <div class="demo-controls">
+      <button class="demo-play" id="udPlay" aria-label="Pause">❚❚</button>
+      <div class="demo-bar" id="udBar"><div class="demo-fill" id="udFill"></div></div>
+      <span class="demo-time" id="udTime">0:00</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  let P;
+  // Real outputs of the 2026-09 run on the sample data (CSM-04 is the CSM in upsell/email.png)
+  const FILES = [
+    ['accounts.csv','Accounts, with renewal dates and renewal odds','180 rows'],
+    ['usage_monthly.csv','Usage per account, per month','3,781 rows'],
+    ['billing_monthly.csv','Billing per account, per month','3,781 rows'],
+    ['product_monthly.csv','Products owned, per month','3,780 rows'],
+    ['meeting_notes.csv','CSM meeting notes','923 notes']
+  ];
+  const OFFERS = ['Usage tier upgrade','Product A','Product B','Product C','Product D','Product E'];
+  const RANK = [
+    ['AC-3181','Usage tier upgrade','$31,024'],
+    ['AC-3945','Product A','$18,840'],
+    ['AC-4122','Product B','$16,000'],
+    ['AC-1965','Product A','$15,900'],
+    ['AC-2186','Product C','$8,500'],
+    ['AC-3181','Product D','$7,500'],
+    ['AC-5662','Product D','$7,500']
+  ];
+  const MAIL = [
+    ['AC-3181','Usage tier upgrade','$54,516','$31,024','+57%','<b>Usage up 54%</b> on the same months last year (Jul to Sep). <b>39% over the contract</b> in the last 12 months. <b>Price unchanged</b> for 6 months ($4,130/mo).'],
+    ['AC-3945','Product A','$37,680','$18,840','+50%','<b>Meeting, 25 Jan:</b> "They acquired a smaller brand and asked to add it."'],
+    ['AC-4122','Product B','$72,072','$16,000','+22%','<b>Meeting, 12 Jun:</b> "They are launching in Canada next quarter and asked how we can support it."'],
+    ['AC-1965','Product A','$31,800','$15,900','+50%','<b>Meeting, 4 Jan:</b> "A new business unit is starting next quarter and they asked to add it."'],
+    ['AC-2186','Product C','$58,320','$8,500','+15%','<b>Meeting, 6 Jan:</b> "Their COO wants fewer manual reports and asked what we can offer."']
+  ];
+  const STEPS = [['intake','1 · Intake'],['find','2 · Find'],['check','3 · Check'],['rank','4 · Rank'],['deliver','5 · Deliver']];
+
+  function build(){
+    const files = FILES.map((f,i)=>`<div class="ud-file" id="ud-f${i}"><i>CSV</i><b>${f[0]}</b><p>${f[1]}</p><small>${f[2]}</small></div>`).join('');
+    const offers = OFFERS.map((o,i)=>`<span class="ud-offer" id="ud-o${i}">${o}</span>`).join('');
+    const steps = STEPS.map(s=>`<div class="ud-step" id="ud-s-${s[0]}"><span>${s[1]}</span><em id="ud-so-${s[0]}"></em></div>`).join('');
+    const rank = RANK.map((r,i)=>`${i===5?'<div class="ud-cut" id="ud-cut"><span>Top 5 → deals</span></div>':''}
+      <div class="ud-row" id="ud-r${i}"><span>#${i+1}</span><span>${r[0]}</span><span>${r[1]}</span><b>${r[2]}</b><span class="ud-qt" id="ud-rt${i}">mid-term · full value</span></div>`).join('');
+    const deals = RANK.slice(0,5).map((r,i)=>`<div class="ud-dg nw" id="ud-d${i}"><span class="ud-dn">RADAR | ${r[0]} | ${r[1]} | 2026-09</span><span>CSM-04</span><b>${r[2]}</b><span>mid-term</span></div>`).join('');
+    const mail = MAIL.map((m,i)=>`<div class="ud-et rw" id="ud-e${i}"><span>${m[0]}</span><b>${m[1]}</b><span class="r">${m[2]}</span><b class="r">${m[3]}</b><span class="r">${m[4]}</span><span>mid-term</span><span>${m[5]}</span><u>Open deal</u></div>`).join('');
+    const skel = [[150,380],[120,320],[150,410],[130,290],[150,350],[120,300]].map(w=>`<div class="ud-skel"><i style="width:${w[0]*0.7}px"></i><i style="width:${w[1]}px"></i></div>`).join('');
+
+    $('udStage').innerHTML = `
+    <div class="apps">
+      <span class="app" id="ud-tab-files">▤ Data files</span><span class="app" id="ud-tab-run">⚙ Upsell Radar</span><span class="app" id="ud-tab-crm">◫ CRM deals</span><span class="app" id="ud-tab-inbox">✉ CSM inbox</span>
+    </div>
+
+    <div class="scene" id="ud-sc-files">
+      <div class="ud-files">${files}</div>
+      <div class="ud-low">
+        <div class="ud-big" id="ud-big"><b id="ud-n-acc">0</b><span>accounts read</span></div>
+        <div class="ud-report" id="ud-report">
+          <div class="ud-rh">Bad input rows skipped: 2</div>
+          <div class="ud-bad">usage_monthly line 3782: bad account_id/month 'AC-12' '2026-09'</div>
+          <div class="ud-bad">billing_monthly line 3782: bad account_id/month 'AC-6305' '2026-9'</div>
+          <div class="ud-also">Also checked on every row: duplicates, missing values, text where a number should be. Skipped rows are listed, never guessed.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene" id="ud-sc-run">
+      <div class="ud-runh">Upsell Radar · monthly run 2026-09 <span id="ud-status">● running</span></div>
+      <div class="ud-pipe" id="ud-pipe">${steps}</div>
+      <div class="ud-panels">
+
+        <div class="ud-panel" id="ud-p-find">
+          <div class="ud-offers">Checked against 6 offers: ${offers}</div>
+          <div class="ud-cards">
+            <div class="ud-card" id="ud-c-num">
+              <div class="ud-kind">Numbers signal</div>
+              <div class="ud-acc">AC-3181<small>CSM-04</small></div>
+              <div class="ud-ck" id="ud-k1"><i>✓</i><span>Usage Jul–Sep: <b>308,858</b> vs 200,123 a year earlier → <b>+54%</b> <small>(needs 20%+)</small></span></div>
+              <div class="ud-ck" id="ud-k2"><i>✓</i><span>Last 12 months: <b>1,112,949</b> vs contract 802,713 → <b>39% over</b></span></div>
+              <div class="ud-ck" id="ud-k3"><i>✓</i><span>Plan fee flat at <b>$4,130/mo</b> for 6 months</span></div>
+              <div class="ud-res go" id="ud-res-num">All three → Usage tier upgrade · $31,024/yr</div>
+            </div>
+            <div class="ud-card" id="ud-c-note">
+              <div class="ud-kind">Meeting-note signal</div>
+              <div class="ud-acc">AC-4122<small>CSM-04</small></div>
+              <div class="ud-quote"><small>Meeting, 12 Jun 2026</small>The support portal numbers look good; no changes needed. <mark id="ud-mark">They are launching in Canada next quarter and asked how we can support it.</mark></div>
+              <div class="ud-ck" id="ud-k4"><i>✓</i><span>Product B not live</span></div>
+              <div class="ud-res go" id="ud-res-note">→ Product B · $16,000/yr</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ud-panel" id="ud-p-check">
+          <div class="ud-cards">
+            <div class="ud-card wide" id="ud-c-ctx">
+              <div class="ud-kind">Context, not keywords</div>
+              <div class="ud-quote"><small>A customer, in a meeting</small><mark class="lit">"We're launching in a new country next quarter."</mark></div>
+              <div><span class="ud-res maybe" id="ud-res-maybe">Looks like a clear Product B deal</span></div>
+              <div class="ud-ck" id="ud-k5"><i>!</i><span>Products owned: <b>Product B already live</b></span></div>
+              <div class="ud-res no" id="ud-res-ctx">Need seen, already has it → no deal</div>
+            </div>
+            <div class="ud-card" id="ud-c-risk">
+              <div class="ud-kind">At risk of leaving?</div>
+              <div class="ud-acc">AC-6571<small>CSM-04</small></div>
+              <div class="ud-ck" id="ud-k6"><i>✓</i><span>Renewal odds of 30% or less</span></div>
+              <div class="ud-ck" id="ud-k7"><i>!</i><span>Usage down 3 months in a row: <b>17,397 → 14,066</b></span></div>
+              <div class="ud-res no" id="ud-res-risk">At risk → no upsell, save it first</div>
+            </div>
+          </div>
+          <div class="ud-sum" id="ud-sum">This run: <b>35 accounts at risk</b> got no upsell, and <b>11 needs</b> were logged as "already has it".</div>
+          <div class="ud-callout" id="ud-callout"><b>A keyword filter would raise a deal.</b> The engine checks what every account already owns, logs "need seen, already has it", and <b>no deal goes to the CSM.</b></div>
+        </div>
+
+        <div class="ud-panel" id="ud-p-rank">
+          <div class="ud-rank">
+            <div class="ud-rk-h">CSM-04 · ranked by value × timing <span id="ud-rk-n">7 opportunities</span></div>
+            <div class="ud-row hd"><span>#</span><span>Account</span><span>Offer</span><span>Value / yr</span><span>Timing</span></div>
+            ${rank}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="scene" id="ud-sc-crm">
+      <div class="ud-crm">
+        <div class="ud-crm-nav"><div>Contacts</div><div>Companies</div><div class="on">Deals</div><div>Tasks</div><div>Reports</div></div>
+        <div class="ud-crm-main">
+          <div class="ud-crm-h"><b>Deals</b><span id="ud-dcount">2026-09 · 0 deals</span></div>
+          <div class="ud-check" id="ud-check">Checking existing deals for 2026-09…</div>
+          <div class="ud-dg hd"><span>Deal name</span><span>Deal owner</span><span>Amount / yr</span><span>Timing</span></div>
+          ${deals}
+          <div class="ud-more" id="ud-more">+ 56 more deals for the other CSMs</div>
+          <div class="ud-rerun" id="ud-rerun">↻ Run the same month again → <b>0 new deals, 0 duplicates</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene" id="ud-sc-inbox">
+      <div class="ud-inbox">
+        <div class="ud-ib-side"><div class="on">Inbox</div><div>Starred</div><div>Sent</div></div>
+        <div class="ud-ib-main">
+          <div class="ud-mail" id="ud-mail"><span class="ud-from">Upsell Radar</span><span class="ud-msub"><b>CSM-04 | Upsell Radar 2026-09: 5 new upsell opportunities</b> – Hi CSM-04, Upsell Radar found 5 new…</span><span class="ud-mt">now</span></div>
+          ${skel}
+          <div class="ud-reader" id="ud-reader">
+            <div class="ud-r-sub">CSM-04 | Upsell Radar 2026-09: 5 new upsell opportunities</div>
+            <div class="ud-r-meta">From: Upsell Radar · To: csm-inbox@example.com (test inbox)</div>
+            <div class="ud-r-p">Hi CSM-04, Upsell Radar found 5 new upsell opportunities for you from 2026-09 data (up to $90,264 a year in new revenue). Each one is an open deal in HubSpot.</div>
+            <div class="ud-et hd"><span>Account</span><span>Offer</span><span class="r">Current ARR</span><span class="r">Upsell / yr</span><span class="r">Uplift</span><span>Timing</span><span>Evidence</span><span>Deal</span></div>
+            ${mail}
+            <div class="ud-r-foot" id="ud-foot">
+              <p>You have 2 more opportunities in the queue. To keep your month focused you get 5 at a time; I'll flag them for you next time, by priority.</p>
+              <p>No upsell for 1 at-risk account, save it first: AC-6571, usage down 3 months in a row (17,397 to 14,066).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" id="ud-toast">✉ New email · <b>CSM-04 | Upsell Radar 2026-09: 5 new upsell opportunities</b></div>
+    </div>
+
+    <div class="caption" id="ud-caption"></div>
+    <div class="endcard" id="ud-endcard">
+      <div class="ec-t">Five, not fifty. Every deal carries its proof.</div>
+      <div class="ec-s">Every month: data in, deals in the CRM, each CSM's top 5 in their inbox.</div>
+      <button class="ec-b" id="ud-replay">↻ Replay</button>
+    </div>`;
   }
 
-  document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); open(); }));
-  $('demoClose').onclick = close;
-  $('demoModal').addEventListener('click', e=>{ if(e.target.id==='demoModal') close(); });
-  document.addEventListener('keydown', e=>{ if(!$('demoModal').classList.contains('on')) return;
-    if(e.key==='Escape') close(); if(e.key===' '){ e.preventDefault(); running?pause():play(); } });
-  $('demoPlay').onclick = ()=> running ? pause() : play();
-  $('stage').addEventListener('click', e=>{ if(e.target.id!=='replay') (running?pause():play()); });
-  $('demoBar').addEventListener('click', e=>{
-    const r = e.currentTarget.getBoundingClientRect(); const was = running; running = false;
-    seek(Math.max(0, Math.min(TOTAL, (e.clientX-r.left)/r.width*TOTAL))); if(was) play();
-  });
-  window.addEventListener('resize', ()=>{ if($('demoModal').classList.contains('on')) fit(); });
-  window.__demo = {seek, play, pause, open};
-  if(location.hash === '#demo') window.addEventListener('load', open);
+  // ---------- helpers ----------
+  function scene(name){
+    ['files','run','crm','inbox'].forEach(s=>{
+      $('ud-sc-'+s).classList.toggle('on', s===name);
+      $('ud-tab-'+s).classList.toggle('on', s===name);
+    });
+  }
+  function panel(name){ ['find','check','rank'].forEach(p=>$('ud-p-'+p).classList.toggle('on', p===name)); }
+  function cap(t){ $('ud-caption').innerHTML = t; $('ud-caption').classList.add('on'); }
+  function step(id, state, out){
+    const s = $('ud-s-'+id); s.classList.remove('run','done'); s.classList.add(state);
+    if(out!==undefined) $('ud-so-'+id).textContent = out;
+  }
+  function add(id, cls){ $(id).classList.add(cls); }
+  function off(id, cls){ $(id).classList.remove(cls); }
+  function countTo(id, val){
+    const e = $(id);
+    if(P.instant){ e.textContent = val; e.classList.add('show'); return; }
+    e.classList.add('show'); const t0 = performance.now();
+    (function f(now){ const p = Math.min(1,(now-t0)/700); e.textContent = Math.round(val*p); if(p<1 && P.running) requestAnimationFrame(f); else e.textContent = val; })(t0);
+  }
+
+  // ---------- timeline (seconds) ----------
+  const S = [
+    [0.0, ()=>{ scene('files'); cap('<span>1</span> Every month, 5 data files arrive'); }],
+    [0.4, ()=>add('ud-f0','in')],
+    [0.75,()=>add('ud-f1','in')],
+    [1.1, ()=>add('ud-f2','in')],
+    [1.45,()=>add('ud-f3','in')],
+    [1.8, ()=>add('ud-f4','in')],
+    [2.4, ()=>{ add('ud-big','in'); countTo('ud-n-acc',180); }],
+    [3.0, ()=>{ add('ud-report','in'); cap('<span>2</span> Broken rows are skipped and listed in a report, never guessed'); }],
+    [5.2, ()=>{ scene('run'); step('intake','done','180 accounts'); step('find','run'); panel('find'); cap('<span>3</span> Every account is checked against the 6 upsell offers'); }],
+    [5.7, ()=>add('ud-c-num','in')],
+    [6.2, ()=>{ add('ud-k1','ok'); cap('<span>4</span> A numbers signal: all three, or no deal'); }],
+    [6.7, ()=>add('ud-k2','ok')],
+    [7.2, ()=>add('ud-k3','ok')],
+    [7.7, ()=>{ add('ud-res-num','show'); add('ud-o0','hit'); }],
+    [8.4, ()=>{ add('ud-c-note','in'); cap('<span>5</span> A meeting-note signal: the exact sentence, with the meeting date'); }],
+    [9.0, ()=>{ add('ud-mark','lit'); add('ud-k4','ok'); }],
+    [9.6, ()=>{ add('ud-res-note','show'); add('ud-o2','hit'); }],
+    [10.3,()=>{ step('find','done','82 opportunities'); step('check','run'); panel('check'); cap('<span>6</span> Context, not keywords'); }],
+    [10.7,()=>add('ud-c-ctx','in')],
+    [11.3,()=>add('ud-res-maybe','show')],
+    [12.1,()=>add('ud-k5','bad')],
+    [12.7,()=>{ add('ud-res-maybe','gone'); add('ud-res-ctx','show'); add('ud-c-ctx','dead'); add('ud-callout','on'); }],
+    [15.5,()=>{ off('ud-callout','on'); add('ud-c-risk','in'); cap('<span>7</span> At risk of leaving? No upsell: save it first'); }],
+    [16.1,()=>add('ud-k7','bad')],
+    [16.7,()=>{ add('ud-res-risk','show'); add('ud-c-risk','dead'); }],
+    [17.3,()=>{ add('ud-sum','in'); step('check','done','35 at risk, no upsell'); }],
+    [18.0,()=>{ step('rank','run'); panel('rank'); cap('<span>8</span> Top 5, not 50: ranked by value × timing'); }],
+    [18.2,()=>add('ud-r0','in')],
+    [18.4,()=>add('ud-r1','in')],
+    [18.6,()=>add('ud-r2','in')],
+    [18.8,()=>add('ud-r3','in')],
+    [19.0,()=>add('ud-r4','in')],
+    [19.2,()=>add('ud-r5','in')],
+    [19.4,()=>add('ud-r6','in')],
+    [20.0,()=>{ add('ud-cut','in'); add('ud-r5','q'); add('ud-r6','q'); $('ud-rt5').textContent='→ queued for next month'; $('ud-rt6').textContent='→ queued for next month'; $('ud-rk-n').textContent='Top 5 · 2 queued'; }],
+    [20.9,()=>{ step('rank','done','Top 5 per CSM'); step('deliver','run'); }],
+    [21.2,()=>{ scene('crm'); add('ud-check','in'); cap('<span>9</span> The CRM is checked first, so no deal is ever created twice'); }],
+    [22.0,()=>{ add('ud-check','ok'); $('ud-check').textContent='✓ Existing deals checked: nothing to duplicate'; }],
+    [22.4,()=>cap('<span>10</span> Then the deals are created, each with its owner and value')],
+    [22.5,()=>{ add('ud-d0','in'); $('ud-dcount').textContent='2026-09 · 1 deal'; }],
+    [22.85,()=>{ add('ud-d1','in'); $('ud-dcount').textContent='2026-09 · 2 deals'; }],
+    [23.2,()=>{ add('ud-d2','in'); $('ud-dcount').textContent='2026-09 · 3 deals'; }],
+    [23.55,()=>{ add('ud-d3','in'); $('ud-dcount').textContent='2026-09 · 4 deals'; }],
+    [23.9,()=>{ add('ud-d4','in'); $('ud-dcount').textContent='2026-09 · 5 deals'; }],
+    [24.3,()=>{ add('ud-more','in'); $('ud-dcount').textContent='2026-09 · 61 deals'; ['ud-d0','ud-d1','ud-d2','ud-d3','ud-d4'].forEach(d=>add(d,'old')); cap('<span>11</span> 61 deals created in one go'); }],
+    [24.9,()=>{ add('ud-rerun','on'); cap('<span>12</span> Safe to run again: 0 duplicates on a rerun'); }],
+    [26.2,()=>{ step('deliver','done','61 deals created'); scene('run'); add('ud-pipe','alldone'); $('ud-status').textContent='✓ done · 61 deals · 13 CSM emails'; $('ud-status').className='ok'; cap('<span>✓</span> Every stage green. Run complete.'); }],
+    [27.6,()=>{ scene('inbox'); cap('<span>13</span> 13 CSM emails: each CSM gets their top 5'); }],
+    [27.9,()=>{ add('ud-toast','on'); add('ud-mail','in'); }],
+    [29.3,()=>{ off('ud-toast','on'); add('ud-mail','sel'); }],
+    [29.7,()=>{ add('ud-reader','on'); cap('<span>14</span> Every deal with its evidence: the numbers, or the exact words with the date'); }],
+    [30.2,()=>add('ud-e0','in')],
+    [30.8,()=>add('ud-e1','in')],
+    [31.4,()=>add('ud-e2','in')],
+    [32.0,()=>add('ud-e3','in')],
+    [32.6,()=>add('ud-e4','in')],
+    [33.3,()=>add('ud-foot','in')],
+    [38.0,()=>{ off('ud-caption','on'); add('ud-endcard','on'); }]
+  ];
+  const TOTAL = 39.0;
+
+  P = createDemoPlayer({modal:'udModal', viewport:'udViewport', stage:'udStage', play:'udPlay', bar:'udBar', fill:'udFill',
+    time:'udTime', close:'udClose', replay:'ud-replay', openers:'[data-demo-upsell]', build, steps:S, total:TOTAL});
+  window.__demoUpsell = {seek:P.seek, play:P.play, pause:P.pause, open:P.open};
+  if(location.hash === '#demo-upsell') window.addEventListener('load', P.open);
+  window.addEventListener('hashchange', ()=>{ if(location.hash === '#demo-upsell' && !$('udModal').classList.contains('on')) P.open(); });
 })();
 </script>
 
@@ -804,6 +1225,7 @@ document.documentElement.classList.add('js');
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   function show(id,scroll){
+    if(id==='demo-upsell') id='upsell-radar';
     if(!document.getElementById(id)) id='ai-inbound';
     tabs.forEach(function(t){var on=t.dataset.target===id;t.setAttribute('aria-selected',on);document.getElementById(t.dataset.target).hidden=!on;});
     if(scroll){var bar=document.querySelector('.switch');window.scrollTo({top:bar.offsetTop,behavior:'smooth'});}
